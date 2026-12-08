@@ -1,26 +1,201 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Logo-Derived Contemporary Indian Editorial Colour System */
+  --color-paper: #FAF7F0;         /* Warm Parchment — Harmonised with logo seal */
+  --color-stone: #F0E8D9;         /* Warm Sand — Secondary neutral ground */
+  --color-paper-deep: #F0E8D9;    /* Stone alias */
+  --color-ink: #191815;           /* Deep Warm Charcoal — Primary editorial ink */
+
+  /* Brand Colours Sampled from SGHHF Logo */
+  --color-ochre: #B96A29;         /* Brand Saffron Ochre — Logo lettering & hands */
+  --color-earth: #9E551B;         /* Deepened Saffron Ochre — AA contrast surface & hover */
+  --color-river: #2F7E86;         /* Ganga River Teal — Logo river waves (AA-safe on paper) */
+  --color-river-deep: #18292B;    /* Deep River Slate — Brand dark contrast section */
+  --color-olive: #5B6822;         /* Logo Olive Moss — Subtle botanical highlight */
+
+  /* Backward-compatible semantic aliases */
+  --color-terracotta: #B96A29;
+  --color-terracotta-dark: #9E551B;
+  --color-sand: #F0E8D9;
+  --color-border: rgba(25, 24, 21, 0.12);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--color-ink);
+  --color-paper: var(--color-paper);
+  --color-paper-deep: var(--color-paper-deep);
+  --color-stone: var(--color-stone);
+  --color-ochre: var(--color-ochre);
+  --color-earth: var(--color-earth);
+  --color-river: var(--color-river);
+  --color-river-deep: var(--color-river-deep);
+  --color-olive: var(--color-olive);
+  --color-terracotta: var(--color-terracotta);
+  --color-terracotta-dark: var(--color-terracotta-dark);
+  --color-sand: var(--color-sand);
+
+  /* Typography Tokens */
+  --font-display: var(--font-bricolage), var(--font-mukta), system-ui, sans-serif;
+  --font-serif: var(--font-bricolage), var(--font-mukta), system-ui, sans-serif;
+  --font-sans: var(--font-manrope), var(--font-mukta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-hindi-display: var(--font-mukta), system-ui, sans-serif;
+  --font-hindi-body: var(--font-mukta), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.72;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-earth);
+  color: var(--color-paper);
+}
+
+/* ============================================================================
+ * EDITORIAL TYPOGRAPHIC SCALE (AGE OF UNION / MALALA FUND INSPIRED)
+ * ============================================================================ */
+.type-hero {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.044em;
+  line-height: 0.91;
+  font-size: clamp(3rem, 8.2vw, 7.25rem);
+}
+
+.type-page-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: "opsz" 72;
+  letter-spacing: -0.038em;
+  line-height: 0.95;
+  font-size: clamp(2.4rem, 5.6vw, 4.9rem);
+}
+
+.type-section-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: "opsz" 64;
+  letter-spacing: -0.034em;
+  line-height: 0.99;
+  font-size: clamp(2rem, 4.4vw, 3.85rem);
+}
+
+.type-sub-heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variation-settings: "opsz" 36;
+  letter-spacing: -0.022em;
+  line-height: 1.14;
+}
+
+.type-editorial-quote {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variation-settings: "opsz" 48;
+  letter-spacing: -0.024em;
+  line-height: 1.22;
+}
+
+.type-stat {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.048em;
+  line-height: 0.88;
+}
+
+.type-lead {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.68;
+  letter-spacing: -0.008em;
+}
+
+.type-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.74;
+}
+
+.type-btn {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.type-meta {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Mukta Devanagari overrides */
+[data-lang="hi"] body,
+[data-lang="hi"] .type-lead,
+[data-lang="hi"] .type-body,
+.font-hindi-body {
+  font-family: var(--font-mukta), sans-serif;
+  letter-spacing: 0;
+  line-height: 1.82;
+}
+
+[data-lang="hi"] .type-hero,
+[data-lang="hi"] .type-page-title,
+[data-lang="hi"] .type-section-heading,
+[data-lang="hi"] .type-sub-heading,
+[data-lang="hi"] .type-editorial-quote,
+.font-hindi-display {
+  font-family: var(--font-mukta), sans-serif;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  font-variation-settings: normal;
+}
+
+[data-lang="hi"] .type-btn {
+  font-family: var(--font-mukta), sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: 0.92rem;
+}
+
+/* Accessible focus ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-ochre);
+  outline-offset: 3px;
 }
