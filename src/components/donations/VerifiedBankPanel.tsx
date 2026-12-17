@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Copy, QrCode } from "lucide-react";
+import { Check, Copy, Info, Landmark } from "lucide-react";
 import { donationBankDetails } from "@/data/siteContent";
 import { useLanguage } from "@/components/layout/ScriptProvider";
 
@@ -11,7 +11,10 @@ interface VerifiedBankPanelProps {
 
 export function VerifiedBankPanel({ compact = false }: VerifiedBankPanelProps) {
   const { lang } = useLanguage();
-  const [copiedField, setCopiedField] = useState<"account" | "ifsc" | null>(null);
+  const isHi = lang === "hi";
+  const [copiedField, setCopiedField] = useState<"account" | "ifsc" | null>(
+    null
+  );
 
   const handleCopy = async (value: string, field: "account" | "ifsc") => {
     try {
@@ -23,27 +26,29 @@ export function VerifiedBankPanel({ compact = false }: VerifiedBankPanelProps) {
     }
   };
 
-  const { verified, editablePlaceholders } = donationBankDetails;
+  const { verified, transferSteps, transferStepsHi, receiptNotice, receiptNoticeHi } =
+    donationBankDetails;
 
   return (
     <div className="grid gap-12 lg:grid-cols-12 items-start">
       {/* Left: Verified Bank Details + Copy Controls */}
-      <div className="lg:col-span-8 space-y-8">
+      <div className="lg:col-span-8 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 pb-4">
-          <span className="type-meta text-river">
-            {lang === "hi"
+          <span className="inline-flex items-center gap-2 type-meta text-river">
+            <Landmark className="h-3.5 w-3.5" aria-hidden="true" />
+            {isHi
               ? donationBankDetails.verifiedNoticeHi
               : donationBankDetails.verifiedNotice}
           </span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/50">
-            Official Poster Data
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/55">
+            NEFT / IMPS / RTGS
           </span>
         </div>
 
         <dl className="divide-y divide-ink/12 border-b border-ink/12">
           <div className="py-5 grid sm:grid-cols-12 gap-2 items-baseline">
             <dt className="sm:col-span-4 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/55">
-              Bank Name
+              {isHi ? "बैंक का नाम" : "Bank Name"}
             </dt>
             <dd className="sm:col-span-8 font-display font-semibold text-xl sm:text-2xl text-ink">
               {verified.bankName}
@@ -52,7 +57,7 @@ export function VerifiedBankPanel({ compact = false }: VerifiedBankPanelProps) {
 
           <div className="py-5 grid sm:grid-cols-12 gap-2 items-baseline">
             <dt className="sm:col-span-4 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/55">
-              Branch
+              {isHi ? "शाखा" : "Branch"}
             </dt>
             <dd className="sm:col-span-8 font-display font-semibold text-xl sm:text-2xl text-ink">
               {verified.branch}
@@ -62,7 +67,7 @@ export function VerifiedBankPanel({ compact = false }: VerifiedBankPanelProps) {
           <div className="py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
               <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/55">
-                Account Number
+                {isHi ? "खाता संख्या" : "Account Number"}
               </dt>
               <dd className="mt-1 font-mono text-2xl sm:text-3xl font-medium tracking-wider text-ink select-all">
                 {verified.accountNumber}
@@ -77,12 +82,12 @@ export function VerifiedBankPanel({ compact = false }: VerifiedBankPanelProps) {
               {copiedField === "account" ? (
                 <>
                   <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                  {lang === "hi" ? "कॉपी किया गया" : "Copied"}
+                  {isHi ? "कॉपी किया गया" : "Copied"}
                 </>
               ) : (
                 <>
                   <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                  {lang === "hi" ? "खाता संख्या कॉपी करें" : "Copy Account No."}
+                  {isHi ? "खाता संख्या कॉपी करें" : "Copy Account No."}
                 </>
               )}
             </button>
@@ -91,7 +96,7 @@ export function VerifiedBankPanel({ compact = false }: VerifiedBankPanelProps) {
           <div className="py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
               <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/55">
-                IFSC Code
+                {isHi ? "IFSC कोड" : "IFSC Code"}
               </dt>
               <dd className="mt-1 font-mono text-2xl sm:text-3xl font-medium tracking-wider text-ink select-all">
                 {verified.ifscCode}
@@ -106,64 +111,59 @@ export function VerifiedBankPanel({ compact = false }: VerifiedBankPanelProps) {
               {copiedField === "ifsc" ? (
                 <>
                   <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                  {lang === "hi" ? "कॉपी किया गया" : "Copied"}
+                  {isHi ? "कॉपी किया गया" : "Copied"}
                 </>
               ) : (
                 <>
                   <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                  {lang === "hi" ? "IFSC कॉपी करें" : "Copy IFSC"}
+                  {isHi ? "IFSC कॉपी करें" : "Copy IFSC"}
                 </>
               )}
             </button>
           </div>
         </dl>
 
-        {/* Unconfirmed Account Holder Name Placeholder */}
-        <div className="border-l-2 border-ochre pl-5 py-1 space-y-1">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ochre">
-            {lang === "hi"
-              ? donationBankDetails.pendingNoticeHi
-              : donationBankDetails.pendingNotice}
-          </p>
-          <p className="font-sans text-sm sm:text-base text-ink/85">
-            {editablePlaceholders.accountHolderName}
-          </p>
-        </div>
-
-        {!compact && (
-          <div className="pt-2 space-y-3">
-            <p className="type-meta text-ink/55">
-              {lang === "hi"
-                ? "दान निर्देश (संपादनीय)"
-                : "Donation Instructions (Editable)"}
+        {/* Honest Donation Receipts Notice */}
+        <div className="border-l-2 border-ochre bg-stone/50 pl-5 pr-4 py-3 flex items-start gap-3">
+          <Info className="h-4 w-4 text-ochre shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="space-y-1">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ochre">
+              {isHi ? "दान रसीद सूचना" : "Donation Receipts"}
             </p>
-            <ul className="space-y-2 text-sm text-ink/75 leading-relaxed">
-              {editablePlaceholders.instructions.map((line, i) => (
-                <li key={i}>{line}</li>
-              ))}
-            </ul>
+            <p className="text-sm text-ink/80 leading-relaxed">
+              {isHi ? receiptNoticeHi : receiptNotice}
+            </p>
           </div>
-        )}
+        </div>
       </div>
 
-      {/* Right: Official UPI QR Space */}
+      {/* Right: Simple Bank Transfer Guide */}
       <div className="lg:col-span-4 bg-stone p-7 sm:p-8 space-y-6">
-        <span className="type-meta text-ink/60 block">
-          {lang === "hi" ? "आधिकारिक UPI QR स्थान" : "OFFICIAL UPI QR SPACE"}
+        <span className="type-meta text-ink/65 block">
+          {isHi ? "बैंक हस्तांतरण प्रक्रिया" : "HOW TO TRANSFER"}
         </span>
 
-        <div className="aspect-square max-w-[220px] mx-auto border border-dashed border-ink/25 bg-paper flex flex-col items-center justify-center p-6 text-center gap-3">
-          <QrCode className="h-12 w-12 text-ink/35 stroke-[1.25]" aria-hidden="true" />
-          <p className="font-mono text-[10px] leading-relaxed text-ink/60">
-            {editablePlaceholders.upiPlaceholderNote}
-          </p>
-        </div>
+        <ol className="space-y-4 text-sm text-ink/80 leading-relaxed">
+          {(isHi ? transferStepsHi : transferSteps).map((step, idx) => (
+            <li
+              key={idx}
+              className="flex items-start gap-3 border-b border-ink/10 pb-3.5 last:border-b-0 last:pb-0"
+            >
+              <span className="font-mono text-xs text-ochre shrink-0 pt-0.5">
+                {`0${idx + 1}`}
+              </span>
+              <span>{step}</span>
+            </li>
+          ))}
+        </ol>
 
-        <p className="text-xs text-ink/65 leading-relaxed">
-          {lang === "hi"
-            ? "किसी भी भुगतान से पहले कृपया आधिकारिक UPI QR व खाताधारक नाम की पुष्टि करें।"
-            : "Unverified registration, 80G/tax exemption, or additional payment claims are intentionally omitted pending foundation verification."}
-        </p>
+        {!compact && (
+          <p className="border-t border-ink/12 pt-4 text-xs text-ink/65 leading-relaxed">
+            {isHi
+              ? "कृपया हस्तांतरण से पहले ऊपर दिए गए बैंक नाम, खाता संख्या और IFSC कोड की जांच अवश्य करें।"
+              : "Please double-check the account number and IFSC code before confirming your transfer."}
+          </p>
+        )}
       </div>
     </div>
   );

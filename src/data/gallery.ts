@@ -4,118 +4,78 @@ export interface GalleryItem {
   mediaType: "photo" | "video";
   title: string;
   titleHi: string;
-  category:
-    | "Event Photographs"
-    | "Community Activities"
-    | "Campaigns"
-    | "Videos";
+  category: string;
   categoryHi: string;
-  datePlaceholder: string;
-  locationPlaceholder: string;
   aspectClass: string;
-  tone: "ink" | "river" | "terracotta" | "sand";
-  durationPlaceholder?: string;
-  captionPlaceholder: string;
-  featuredOnHome?: boolean;
+  format?: "16:9" | "9:16";
+  /** YouTube video ID when mediaType === "video" */
+  videoId?: string;
+  youtubeUrl?: string;
+  /** Local image path in /public/images/ when mediaType === "photo" */
+  imageSrc?: string;
+  imageAlt?: string;
+  relatedInitiative: string;
+  relatedInitiativeHi: string;
+  relatedInitiativeHref: string;
+  storiesHref: string;
 }
 
+/**
+ * Expandable Gallery & Media visual archive.
+ * Reuses the foundation's existing YouTube activity videos without
+ * duplicating files or adding fake/stock placeholders. Authentic
+ * photographs and additional videos can be appended directly below.
+ */
 export const galleryData: GalleryItem[] = [
   {
     id: "gal-01",
-    code: "ARC-01",
-    mediaType: "photo",
-    title: "[Event Photograph 01 — Community Gathering Placeholder]",
-    titleHi: "[कार्यक्रम छायाचित्र 01 — सामुदायिक सभा प्लेसहोल्डर]",
-    category: "Event Photographs",
-    categoryHi: "कार्यक्रम छायाचित्र",
-    datePlaceholder: "[Date Placeholder]",
-    locationPlaceholder: "[Location Placeholder]",
-    aspectClass: "aspect-[4/5]",
-    tone: "ink",
-    captionPlaceholder:
-      "[PHOTOGRAPH PLACEHOLDER: Replace with verified event photograph from foundation gathering.]",
-    featuredOnHome: true,
+    code: "MEDIA-01",
+    mediaType: "video",
+    title: "Cheshire Old Age Home",
+    titleHi: "चेशायर वृद्धाश्रम",
+    category: "Moments from the Field",
+    categoryHi: "क्षेत्र के पल",
+    aspectClass: "aspect-[16/9]",
+    format: "16:9",
+    videoId: "gRvxWI4fWNA",
+    youtubeUrl: "https://www.youtube.com/watch?v=gRvxWI4fWNA",
+    relatedInitiative: "Care Beyond Generations",
+    relatedInitiativeHi: "पीढ़ियों से परे देखभाल",
+    relatedInitiativeHref: "/our-work/care-beyond-generations",
+    storiesHref: "/stories",
   },
   {
     id: "gal-02",
-    code: "ARC-02",
+    code: "MEDIA-02",
     mediaType: "video",
-    title: "[Documentary Video 01 — Voices Along the River]",
-    titleHi: "[वृत्तचित्र वीडियो 01 — सामुदायिक संवाद]",
-    category: "Videos",
-    categoryHi: "वीडियो",
-    datePlaceholder: "[Date Placeholder]",
-    locationPlaceholder: "[Location Placeholder]",
-    aspectClass: "aspect-[16/10]",
-    tone: "river",
-    durationPlaceholder: "[03:45 MIN REEL PLACEHOLDER]",
-    captionPlaceholder:
-      "[VIDEO THUMBNAIL PLACEHOLDER: Replace with documentary film still & link to verified field video.]",
-    featuredOnHome: true,
+    title: "Children's Stationery Distribution",
+    titleHi: "बच्चों को स्टेशनरी वितरण",
+    category: "Moments from the Field · Short",
+    categoryHi: "क्षेत्र के पल · शॉर्ट",
+    aspectClass: "aspect-[9/16]",
+    format: "9:16",
+    videoId: "GupmXCh_qPU",
+    youtubeUrl: "https://youtube.com/shorts/GupmXCh_qPU",
+    relatedInitiative: "Education & Future Guidance",
+    relatedInitiativeHi: "शिक्षा एवं भविष्य मार्गदर्शन",
+    relatedInitiativeHref: "/our-work/education-and-future-guidance",
+    storiesHref: "/stories",
   },
   {
     id: "gal-03",
-    code: "ARC-03",
-    mediaType: "photo",
-    title: "[Community Activity 01 — Neighbourhood Field Drive]",
-    titleHi: "[सामुदायिक गतिविधि 01 — क्षेत्रीय अभियान]",
-    category: "Community Activities",
-    categoryHi: "सामुदायिक गतिविधियाँ",
-    datePlaceholder: "[Date Placeholder]",
-    locationPlaceholder: "[Location Placeholder]",
-    aspectClass: "aspect-[1/1]",
-    tone: "terracotta",
-    captionPlaceholder:
-      "[PHOTOGRAPH PLACEHOLDER: Replace with documentary frame of community activity in progress.]",
-    featuredOnHome: true,
-  },
-  {
-    id: "gal-04",
-    code: "ARC-04",
-    mediaType: "photo",
-    title: "[Campaign Frame 01 — Seasonal Awareness & Care]",
-    titleHi: "[अभियान छायाचित्र 01 — जागरूकता एवं सहयोग]",
-    category: "Campaigns",
-    categoryHi: "अभियान",
-    datePlaceholder: "[Date Placeholder]",
-    locationPlaceholder: "[Location Placeholder]",
-    aspectClass: "aspect-[16/11]",
-    tone: "sand",
-    captionPlaceholder:
-      "[PHOTOGRAPH PLACEHOLDER: Replace with archival frame from an SGHHF campaign.]",
-    featuredOnHome: true,
-  },
-  {
-    id: "gal-05",
-    code: "ARC-05",
+    code: "MEDIA-03",
     mediaType: "video",
-    title: "[Field Dispatch Video 02 — Volunteer Reflections]",
-    titleHi: "[फील्ड वीडियो 02 — स्वयंसेवक अनुभव]",
-    category: "Videos",
-    categoryHi: "वीडियो",
-    datePlaceholder: "[Date Placeholder]",
-    locationPlaceholder: "[Location Placeholder]",
-    aspectClass: "aspect-[4/5]",
-    tone: "ink",
-    durationPlaceholder: "[05:12 MIN REEL PLACEHOLDER]",
-    captionPlaceholder:
-      "[VIDEO THUMBNAIL PLACEHOLDER: Replace with video still from field volunteer reflections.]",
-    featuredOnHome: true,
-  },
-  {
-    id: "gal-06",
-    code: "ARC-06",
-    mediaType: "photo",
-    title: "[Community Activity 02 — Riverbank Study Placeholder]",
-    titleHi: "[सामुदायिक गतिविधि 02 — नदी तट अध्ययन]",
-    category: "Community Activities",
-    categoryHi: "सामुदायिक गतिविधियाँ",
-    datePlaceholder: "[Date Placeholder]",
-    locationPlaceholder: "[Location Placeholder]",
-    aspectClass: "aspect-[16/10]",
-    tone: "river",
-    captionPlaceholder:
-      "[PHOTOGRAPH PLACEHOLDER: Replace with wide observational frame situating SGHHF's work.]",
-    featuredOnHome: false,
+    title: "Winter Blanket Distribution",
+    titleHi: "शीतकालीन कंबल वितरण",
+    category: "Moments from the Field · Short",
+    categoryHi: "क्षेत्र के पल · शॉर्ट",
+    aspectClass: "aspect-[9/16]",
+    format: "9:16",
+    videoId: "IRhtNeV5XvM",
+    youtubeUrl: "https://youtube.com/shorts/IRhtNeV5XvM",
+    relatedInitiative: "Warmth in Winter",
+    relatedInitiativeHi: "सर्दियों में गर्माहट",
+    relatedInitiativeHref: "/our-work/warmth-in-winter",
+    storiesHref: "/stories",
   },
 ];

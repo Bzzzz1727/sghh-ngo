@@ -1,19 +1,18 @@
 export interface ProjectItem {
   slug: string;
   code: string;
-  causeRef: string;
+  number: string;
   title: string;
-  datePlaceholder: string;
-  locationPlaceholder: string;
-  status: "Ongoing Placeholder" | "Completed Placeholder" | "Planned Placeholder";
+  location?: string;
+  status: "Community Initiative";
   shortDescription: string;
-  fullSummaryPlaceholder: string;
-  objectivesPlaceholder: string[];
-  communityContextPlaceholder: string;
   plate: {
     code: string;
     aspect: string;
     tone: "river" | "terracotta" | "sand" | "ink";
+    imageSrc?: string;
+    imageAlt?: string;
+    imageFit?: "cover" | "contain";
     caption: string;
   };
 }
@@ -31,109 +30,98 @@ export interface CampaignItem {
 
 export const projectsData: ProjectItem[] = [
   {
-    slug: "initiative-field-dossier-01",
-    code: "PRJ-01",
-    causeRef: "STREAM 01 · [Cause Area 01]",
-    title: "[Project Title Placeholder 01 — Community Initiative]",
-    datePlaceholder: "[Month Year – Ongoing]",
-    locationPlaceholder: "[District / Ward Placeholder, India]",
-    status: "Ongoing Placeholder",
+    slug: "care-beyond-generations",
+    code: "INITIATIVE 01",
+    number: "01",
+    title: "Care Beyond Generations",
+    location: "Cheshire Old Age Home",
+    status: "Community Initiative",
     shortDescription:
-      "[Short Description Placeholder: Concise 2-sentence overview of this initiative's on-ground activity, participants, and continuity.]",
-    fullSummaryPlaceholder:
-      "[Detailed Project Dossier Placeholder: Replace with verified field narrative detailing how this initiative began, daily operations, local coordination structure, and observed community priorities.]",
-    objectivesPlaceholder: [
-      "[Objective 01 Placeholder — Define primary community outcome]",
-      "[Objective 02 Placeholder — Define volunteer or local partner role]",
-      "[Objective 03 Placeholder — Define seasonal or annual review cadence]",
-    ],
-    communityContextPlaceholder:
-      "[Community Context Placeholder: Describe the neighbourhood or village setting, local collaborators, and practical constraints addressed by the team.]",
+      "SGHHF visited the old age home, spent time with its residents and donated grocery essentials and drinking water bottles.",
     plate: {
-      code: "PLATE 04 / PRJ-01",
-      aspect: "16:11 Horizontal Documentary Frame",
+      code: "PLATE 01 / CARE BEYOND GENERATIONS",
+      aspect: "16:10 Documentary Frame",
       tone: "river",
+      imageSrc: "/images/initiative-care-beyond-generations.jpg",
+      imageAlt:
+        "SGHHF volunteer spending time with a resident at Cheshire Old Age Home with a drinking water bottle",
       caption:
-        "[PHOTOGRAPH PLACEHOLDER: Field documentation of Initiative 01 in progress.]",
+        "SGHHF volunteer visiting residents at Cheshire Old Age Home.",
     },
   },
   {
-    slug: "initiative-field-dossier-02",
-    code: "PRJ-02",
-    causeRef: "STREAM 02 · [Cause Area 02]",
-    title: "[Project Title Placeholder 02 — Collective Care Drive]",
-    datePlaceholder: "[Season / Year Placeholder]",
-    locationPlaceholder: "[Locality / Cluster Placeholder]",
-    status: "Ongoing Placeholder",
+    slug: "education-and-future-guidance",
+    code: "INITIATIVE 02",
+    number: "02",
+    title: "Education & Future Guidance",
+    status: "Community Initiative",
     shortDescription:
-      "[Short Description Placeholder: Replace with factual description of the second featured project, its cadence, and local reach.]",
-    fullSummaryPlaceholder:
-      "[Detailed Project Dossier Placeholder: Document the operational rhythm, community feedback mechanisms, and resource requirements for Project 02.]",
-    objectivesPlaceholder: [
-      "[Objective 01 Placeholder — Core community support goal]",
-      "[Objective 02 Placeholder — Local participation milestone]",
-      "[Objective 03 Placeholder — Documentation & transparency note]",
-    ],
-    communityContextPlaceholder:
-      "[Community Context Placeholder: Add verified demographic or geographical notes relevant to this project.]",
+      "SGHHF supported children from underserved communities with stationery and food. Volunteers also interacted with the children, encouraging them to think about their education, future opportunities and career paths.",
     plate: {
-      code: "PLATE 05 / PRJ-02",
-      aspect: "4:5 Vertical Documentary Frame",
-      tone: "terracotta",
-      caption:
-        "[PHOTOGRAPH PLACEHOLDER: Portrait or observational study from Initiative 02.]",
-    },
-  },
-  {
-    slug: "initiative-field-dossier-03",
-    code: "PRJ-03",
-    causeRef: "STREAM 03 · [Cause Area 03]",
-    title: "[Project Title Placeholder 03 — Neighbourhood Outreach]",
-    datePlaceholder: "[Month Year Placeholder]",
-    locationPlaceholder: "[City / Town Placeholder]",
-    status: "Completed Placeholder",
-    shortDescription:
-      "[Short Description Placeholder: Outline a completed or cyclical community programme and the learnings carried forward.]",
-    fullSummaryPlaceholder:
-      "[Detailed Project Dossier Placeholder: Replace with post-project field review, volunteer reflections, and verified distribution or participation logs.]",
-    objectivesPlaceholder: [
-      "[Objective 01 Placeholder — Key deliverable]",
-      "[Objective 02 Placeholder — Community handover or follow-up]",
-    ],
-    communityContextPlaceholder:
-      "[Community Context Placeholder: Note local civic institutions, volunteers, or community elders involved.]",
-    plate: {
-      code: "PLATE 06 / PRJ-03",
-      aspect: "16:11 Horizontal Documentary Frame",
+      code: "PLATE 02 / EDUCATION & FUTURE GUIDANCE",
+      aspect: "16:10 Documentary Frame",
       tone: "sand",
+      imageSrc: "/images/initiative-education-future-guidance.jpg",
+      imageAlt:
+        "SGHHF volunteer distributing refreshments and interacting with children during Education & Future Guidance",
+      imageFit: "contain",
       caption:
-        "[PHOTOGRAPH PLACEHOLDER: Wide observational frame from Initiative 03.]",
+        "SGHHF volunteer distributing refreshments and interacting with children.",
     },
   },
   {
-    slug: "initiative-field-dossier-04",
-    code: "PRJ-04",
-    causeRef: "STREAM 04 · [Cause Area 04]",
-    title: "[Project Title Placeholder 04 — Seasonal Response]",
-    datePlaceholder: "[Upcoming / Annual Cycle]",
-    locationPlaceholder: "[Regional Corridor Placeholder]",
-    status: "Planned Placeholder",
+    slug: "warmth-in-winter",
+    code: "INITIATIVE 03",
+    number: "03",
+    title: "Warmth in Winter",
+    status: "Community Initiative",
     shortDescription:
-      "[Short Description Placeholder: Describe an upcoming or seasonal foundation programme open for volunteer and partner support.]",
-    fullSummaryPlaceholder:
-      "[Detailed Project Dossier Placeholder: Outline planning milestones, resource needs, and how community members can co-lead this effort.]",
-    objectivesPlaceholder: [
-      "[Objective 01 Placeholder — Preparation & needs assessment]",
-      "[Objective 02 Placeholder — Volunteer briefing & mobilisation]",
-    ],
-    communityContextPlaceholder:
-      "[Community Context Placeholder: Specify seasonal factors and local coordination hubs.]",
+      "SGHHF distributed blankets to underprivileged individuals during winter to provide practical support and warmth.",
     plate: {
-      code: "PLATE 07 / PRJ-04",
-      aspect: "4:5 Vertical Documentary Frame",
-      tone: "ink",
+      code: "PLATE 03 / WARMTH IN WINTER",
+      aspect: "16:10 Documentary Frame",
+      tone: "sand",
+      imageSrc: "/images/initiative-warmth-in-winter.jpg",
+      imageAlt:
+        "SGHHF volunteer distributing a blanket to an elderly woman during Warmth in Winter",
+      imageFit: "contain",
       caption:
-        "[PHOTOGRAPH PLACEHOLDER: Preparatory site documentation for Initiative 04.]",
+        "Distributing blankets for winter warmth and support.",
+    },
+  },
+  {
+    slug: "sharing-the-spirit-of-diwali",
+    code: "INITIATIVE 04",
+    number: "04",
+    title: "Sharing the Spirit of Diwali",
+    status: "Community Initiative",
+    shortDescription:
+      "SGHHF distributed festive items, including diyas, sweets and firecrackers, to underprivileged people during Diwali.",
+    plate: {
+      code: "PLATE 04 / SHARING THE SPIRIT OF DIWALI",
+      aspect: "16:10 Documentary Frame",
+      tone: "sand",
+      imageSrc: "/images/initiative-sharing-spirit-of-diwali.jpg",
+      imageAlt:
+        "SGHHF volunteer distributing Diwali items to a child and family during Sharing the Spirit of Diwali",
+      caption:
+        "Sharing Diwali items with community members and children.",
+    },
+  },
+  {
+    slug: "care-and-dignity-for-all",
+    code: "INITIATIVE 05",
+    number: "05",
+    title: "Care & Dignity for All",
+    location: "Paul Mercy Home",
+    status: "Community Initiative",
+    shortDescription:
+      "SGHHF distributed woollen clothes to residents with disabilities at Paul Mercy Home.",
+    plate: {
+      code: "PLATE 05 / CARE & DIGNITY FOR ALL",
+      aspect: "16:10 Documentary Frame",
+      tone: "river",
+      caption: "Authentic activity photograph pending upload.",
     },
   },
 ];

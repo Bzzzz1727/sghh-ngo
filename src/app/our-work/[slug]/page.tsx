@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Calendar, MapPin } from "lucide-react";
+import { ArrowLeft, MapPin } from "lucide-react";
 import { projectsData } from "@/data/projects";
 import { DocumentaryPlate } from "@/components/editorial/DocumentaryPlate";
 
@@ -19,7 +19,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = projectsData.find((p) => p.slug === slug);
   if (!project) {
-    return { title: "Project Not Found" };
+    return { title: "Initiative Not Found" };
   }
   return {
     title: project.title,
@@ -53,23 +53,19 @@ export default async function ProjectDetailPage({
           <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.16em]">
             <span className="text-ochre">{project.code}</span>
             <span className="text-ink/35">/</span>
-            <span className="text-river">{project.causeRef}</span>
-            <span className="text-ink/35">/</span>
             <span className="text-ink/60">{project.status}</span>
           </div>
 
           <h1 className="type-page-title text-ink">{project.title}</h1>
 
-          <div className="flex flex-wrap gap-6 font-mono text-xs text-ink/65 pt-2">
-            <span className="inline-flex items-center gap-2">
-              <Calendar className="h-4 w-4 text-river" aria-hidden="true" />
-              {project.datePlaceholder}
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-ochre" aria-hidden="true" />
-              {project.locationPlaceholder}
-            </span>
-          </div>
+          {project.location && (
+            <div className="flex flex-wrap gap-6 font-mono text-xs text-ink/65 pt-2">
+              <span className="inline-flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-river" aria-hidden="true" />
+                {project.location}
+              </span>
+            </div>
+          )}
         </div>
       </header>
 
@@ -78,55 +74,42 @@ export default async function ProjectDetailPage({
           <DocumentaryPlate
             code={project.plate.code}
             aspect={project.plate.aspect}
-            aspectClass="aspect-[16/9]"
+            aspectClass="aspect-[16/10]"
+            imageSrc={project.plate.imageSrc}
+            imageAlt={project.plate.imageAlt}
+            imageFit={project.plate.imageFit}
             caption={project.plate.caption}
-            locationMeta={project.locationPlaceholder}
+            locationMeta={project.location}
             tone={project.plate.tone}
           />
 
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-8 space-y-6">
               <h2 className="type-sub-heading text-2xl sm:text-3xl text-ink">
-                Field Dossier Summary
+                About This Initiative
               </h2>
               <p className="type-body text-base sm:text-lg text-ink/80">
-                {project.fullSummaryPlaceholder}
+                {project.shortDescription}
               </p>
-
-              <div className="border-t border-ink/12 pt-8 space-y-3">
-                <h3 className="type-meta text-ochre">
-                  Community Context (Editable)
-                </h3>
-                <p className="type-body text-base text-ink/75">
-                  {project.communityContextPlaceholder}
-                </p>
-              </div>
             </div>
 
-            <aside className="lg:col-span-4 bg-stone p-7 space-y-6 self-start">
-              <p className="type-meta text-river">Objectives Checklist</p>
-              <ul className="space-y-3 text-sm text-ink/80">
-                {project.objectivesPlaceholder.map((obj, idx) => (
-                  <li
-                    key={idx}
-                    className="border-b border-ink/12 pb-3 last:border-b-0"
-                  >
-                    {obj}
-                  </li>
-                ))}
-              </ul>
+            <aside className="lg:col-span-4 bg-stone p-7 space-y-5 self-start">
+              <p className="type-meta text-river">Participate</p>
+              <p className="type-body text-sm text-ink/75">
+                Support community initiatives carried out by Shree Ganga Helping Hands Foundation.
+              </p>
               <div className="pt-2 space-y-3">
                 <Link
                   href="/volunteer"
                   className="type-btn block w-full text-center bg-ink px-4 py-3.5 text-paper hover:bg-ochre transition-colors"
                 >
-                  Volunteer for This Work
+                  Volunteer With Us
                 </Link>
                 <Link
                   href="/donate"
                   className="type-btn block w-full text-center border border-ink/30 px-4 py-3.5 text-ink hover:border-ochre hover:text-ochre transition-colors"
                 >
-                  Support Initiative
+                  Support Our Work
                 </Link>
               </div>
             </aside>

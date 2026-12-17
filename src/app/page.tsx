@@ -4,6 +4,8 @@ import { AboutSection } from "@/components/home/AboutSection";
 import { ImpactSection } from "@/components/home/ImpactSection";
 import { OurWorkSection } from "@/components/home/OurWorkSection";
 import { FeaturedStorySection } from "@/components/home/FeaturedStorySection";
+import { LeadershipSection } from "@/components/editorial/LeadershipSection";
+import { VolunteerTeamPhoto } from "@/components/editorial/VolunteerTeamPhoto";
 import { GetInvolvedSection } from "@/components/home/GetInvolvedSection";
 import { CinematicClosingSection } from "@/components/home/CinematicClosingSection";
 
@@ -27,6 +29,15 @@ export default function HomePage() {
       <ImpactSection />
       <OurWorkSection />
       <FeaturedStorySection />
+      <LeadershipSection
+        sectionCode="LEADERSHIP // OUR TEAM"
+        heading="The stewards behind SGHHF."
+        headingHi="संस्था का नेतृत्व।"
+        showDirectoryLink
+        surface="stone"
+        className="border-t border-ink/12"
+      />
+      <VolunteerTeamPhoto surface="paper" />
       <GetInvolvedSection />
       <CinematicClosingSection />
     </>

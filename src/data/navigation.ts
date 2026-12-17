@@ -26,13 +26,13 @@ export const fullscreenIndexLinks: FullscreenIndexItem[] = [
   { index: "02", label: "ABOUT US", labelHi: "संस्था परिचय", href: "/about" },
   { index: "03", label: "OUR INITIATIVES", labelHi: "हमारा कार्य", href: "/our-work" },
   { index: "04", label: "OUR IMPACT", labelHi: "हमारा प्रभाव", href: "/our-impact" },
-  { index: "05", label: "STORIES & GALLERY", labelHi: "कहानियाँ एवं गैलरी", href: "/stories" },
+  { index: "05", label: "STORIES & MOMENTS", labelHi: "कहानियाँ एवं पल", href: "/stories" },
   { index: "06", label: "GET INVOLVED", labelHi: "सहभागिता", href: "/get-involved" },
   { index: "07", label: "DONATE", labelHi: "दान करें", href: "/donate" },
 ];
 
 export const secondaryIndexLinks = [
-  { label: "Gallery", labelHi: "गैलरी", href: "/gallery" },
+  { label: "Gallery & Media", labelHi: "गैलरी एवं मीडिया", href: "/gallery" },
   { label: "Campaigns", labelHi: "अभियान", href: "/campaigns" },
   { label: "Mission & Vision", labelHi: "मिशन एवं दृष्टि", href: "/mission-vision" },
   { label: "Our Team", labelHi: "हमारी टीम", href: "/team" },
@@ -53,7 +53,7 @@ export const footerNavigation = {
     { label: "Get Involved", labelHi: "सहभागिता", href: "/get-involved" },
   ],
   records: [
-    { label: "Gallery", labelHi: "गैलरी", href: "/gallery" },
+    { label: "Gallery & Media", labelHi: "गैलरी एवं मीडिया", href: "/gallery" },
     { label: "Annual Reports", labelHi: "वार्षिक रिपोर्ट", href: "/annual-reports" },
     { label: "News & Events", labelHi: "समाचार एवं कार्यक्रम", href: "/news-events" },
     { label: "Support & Transparency", labelHi: "पारदर्शिता", href: "/support-us" },

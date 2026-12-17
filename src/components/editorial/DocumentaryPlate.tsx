@@ -19,6 +19,7 @@ interface DocumentaryPlateProps {
   /** Optional real photo URL. Renders optimised Next Image when provided. */
   imageSrc?: string;
   imageAlt?: string;
+  imageFit?: "cover" | "contain";
   className?: string;
   preload?: boolean;
   hideCaption?: boolean;
@@ -70,6 +71,7 @@ export function DocumentaryPlate({
   durationPlaceholder,
   imageSrc,
   imageAlt,
+  imageFit = "cover",
   className = "",
   preload = false,
   hideCaption = false,
@@ -96,7 +98,9 @@ export function DocumentaryPlate({
           preload={preload}
           loading={preload ? "eager" : "lazy"}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 50vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+          className={`${
+            imageFit === "contain" ? "object-contain" : "object-cover"
+          } transition-transform duration-700 ease-out group-hover:scale-[1.025]`}
         />
       ) : (
         <div

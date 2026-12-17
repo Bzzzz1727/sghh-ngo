@@ -168,12 +168,12 @@ export function SiteHeader() {
             : "border-[#252923]/10 bg-[#F8F7F3]/95 backdrop-blur-sm"
         }`}
       >
-        <div className="mx-auto flex h-[74px] md:h-[86px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto flex h-[74px] md:h-[86px] max-w-7xl items-center justify-between gap-2 sm:gap-4 px-4 sm:px-8 lg:px-12">
           {/* Left: Official Logo & Brand Lockup */}
           <Link
             href="/"
             aria-label="Shree Ganga Helping Hands Foundation — Home"
-            className="py-1 pr-2 shrink-0"
+            className="py-1 pr-1 sm:pr-2 min-w-0 shrink-0"
           >
             <SghhfLogo variant="header" />
           </Link>
@@ -296,8 +296,40 @@ export function SiteHeader() {
             </div>
           </div>
 
-          {/* Mobile Controls (< md): Uncluttered logo left + Menu control right */}
-          <div className="flex md:hidden items-center">
+          {/* Mobile Controls (< md): Compact language toggle + Menu control */}
+          <div className="flex md:hidden items-center gap-2 shrink-0">
+            <div
+              role="group"
+              aria-label="Language selection"
+              className="flex items-center gap-1 border-r border-[#252923]/14 pr-2"
+            >
+              <button
+                type="button"
+                onClick={() => setLang("en")}
+                aria-pressed={lang === "en"}
+                className={`px-0.5 py-1 font-sans text-[11px] leading-none cursor-pointer ${
+                  lang === "en"
+                    ? "font-semibold text-[#B96F35] underline underline-offset-4"
+                    : "font-medium text-[#252923]/65"
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang("hi")}
+                aria-pressed={lang === "hi"}
+                lang="hi"
+                className={`px-0.5 py-1 font-sans text-[11px] leading-none cursor-pointer ${
+                  lang === "hi"
+                    ? "font-semibold text-[#B96F35] underline underline-offset-4"
+                    : "font-medium text-[#252923]/65"
+                }`}
+              >
+                हिंदी
+              </button>
+            </div>
+
             <button
               type="button"
               aria-label={
@@ -306,7 +338,7 @@ export function SiteHeader() {
               aria-expanded={menuOpen}
               aria-controls="fullscreen-menu"
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="group inline-flex items-center gap-3.5 py-2 pl-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#252923] hover:text-[#B96F35] transition-colors cursor-pointer"
+              className="group inline-flex items-center gap-2 py-2 pl-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#252923] hover:text-[#B96F35] transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>{lang === "hi" ? "सूची" : "MENU"}</span>
               <TwoLineMenuIcon open={menuOpen} />

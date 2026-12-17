@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { gsap, EASE_EDITORIAL } from "@/lib/gsap";
 import { ourWorkSectionData } from "@/data/siteContent";
 import { DocumentaryPlate } from "@/components/editorial/DocumentaryPlate";
@@ -174,8 +174,13 @@ export function OurWorkSection() {
                   <Link href={item.href} className="block">
                     <DocumentaryPlate
                       code={item.plateCode}
+                      aspect="16:10 Documentary Frame"
                       aspectClass="aspect-[16/10]"
+                      imageSrc={item.imageSrc}
+                      imageAlt={item.imageAlt}
+                      imageFit={item.imageFit}
                       caption={item.imageCaption}
+                      locationMeta={lang === "hi" ? item.locationHi : item.location}
                       tone={item.tone}
                       hideCaption
                       clipReveal={false}
@@ -185,12 +190,20 @@ export function OurWorkSection() {
 
                 {/* Editorial Details */}
                 <div className="col-span-5 space-y-5 pr-4">
-                  <span
+                  <div
                     data-h-copy
-                    className="font-mono text-xs tracking-[0.18em] text-earth block"
+                    className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs tracking-[0.16em]"
                   >
-                    {`${item.number} // INITIATIVE`}
-                  </span>
+                    <span className="text-earth">
+                      {`${item.number} // COMMUNITY INITIATIVE`}
+                    </span>
+                    {(lang === "hi" ? item.locationHi : item.location) && (
+                      <span className="inline-flex items-center gap-1.5 text-ink/60">
+                        <MapPin className="h-3.5 w-3.5 text-river" aria-hidden="true" />
+                        {lang === "hi" ? item.locationHi : item.location}
+                      </span>
+                    )}
+                  </div>
 
                   <h3
                     data-h-copy
@@ -213,7 +226,7 @@ export function OurWorkSection() {
                       href={item.href}
                       className="type-btn inline-flex items-center gap-2 text-ink hover:text-earth transition-colors"
                     >
-                      {lang === "hi" ? "और जानें" : "Explore Initiative"}
+                      {lang === "hi" ? "विवरण देखें" : "View Initiative"}
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   </div>
@@ -260,8 +273,13 @@ export function OurWorkSection() {
                 <Link href={item.href} className="block">
                   <DocumentaryPlate
                     code={item.plateCode}
+                    aspect="16:10 Documentary Frame"
                     aspectClass="aspect-[16/10]"
+                    imageSrc={item.imageSrc}
+                    imageAlt={item.imageAlt}
+                    imageFit={item.imageFit}
                     caption={item.imageCaption}
+                    locationMeta={lang === "hi" ? item.locationHi : item.location}
                     tone={item.tone}
                     hideCaption
                     clipReveal={false}
@@ -269,9 +287,17 @@ export function OurWorkSection() {
                 </Link>
 
                 <div className="space-y-3">
-                  <span className="font-mono text-xs tracking-[0.18em] text-earth block">
-                    {`${item.number} // INITIATIVE`}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs tracking-[0.16em]">
+                    <span className="text-earth">
+                      {`${item.number} // COMMUNITY INITIATIVE`}
+                    </span>
+                    {(lang === "hi" ? item.locationHi : item.location) && (
+                      <span className="inline-flex items-center gap-1 text-ink/60">
+                        <MapPin className="h-3 w-3 text-river" aria-hidden="true" />
+                        {lang === "hi" ? item.locationHi : item.location}
+                      </span>
+                    )}
+                  </div>
                   <h3 className="type-sub-heading text-2xl text-ink">
                     <Link href={item.href}>
                       {lang === "hi" ? item.titleHi : item.title}
@@ -284,7 +310,7 @@ export function OurWorkSection() {
                     href={item.href}
                     className="type-btn inline-flex items-center gap-2 text-ink hover:text-earth pt-1"
                   >
-                    {lang === "hi" ? "और जानें" : "Explore Initiative"}
+                    {lang === "hi" ? "विवरण देखें" : "View Initiative"}
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>

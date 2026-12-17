@@ -6,12 +6,10 @@ import { ArrowRight } from "lucide-react";
 import { gsap, EASE_CINEMATIC } from "@/lib/gsap";
 import { impactData, ImpactMetricPlaceholder } from "@/data/siteContent";
 import { KineticText } from "@/components/motion/KineticText";
+import { PressClippingsSection } from "@/components/editorial/PressClippingsSection";
 import { useLanguage } from "@/components/layout/ScriptProvider";
 
-type MetricWithOptionalValue = ImpactMetricPlaceholder & {
-  numericValue?: number;
-  numericSuffix?: string;
-};
+type MetricWithOptionalValue = ImpactMetricPlaceholder;
 
 export function ImpactSection() {
   const { lang } = useLanguage();
@@ -149,11 +147,11 @@ export function ImpactSection() {
                   {metric.index}
                 </span>
                 <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-river">
-                  {metric.statusTag}
+                  {lang === "hi" ? metric.statusTagHi : metric.statusTag}
                 </span>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-3">
                 <p
                   data-count-target={
                     metric.numericValue !== undefined
@@ -161,20 +159,25 @@ export function ImpactSection() {
                       : undefined
                   }
                   data-count-suffix={metric.numericSuffix}
-                  className="type-stat text-5xl sm:text-6xl text-earth"
+                  className="type-stat text-5xl sm:text-6xl xl:text-[4rem] text-earth"
                 >
                   {metric.valuePlaceholder}
                 </p>
-                <h3 className="type-sub-heading text-lg text-ink">
+                <h3 className="type-sub-heading text-lg sm:text-xl text-ink">
                   {lang === "hi" ? metric.categoryHi : metric.category}
                 </h3>
-                <p className="text-sm text-ink/70 leading-relaxed">
-                  {lang === "hi" ? metric.explanationHi : metric.explanation}
-                </p>
+                {(lang === "hi" ? metric.explanationHi : metric.explanation) && (
+                  <p className="text-sm text-ink/70 leading-relaxed">
+                    {lang === "hi" ? metric.explanationHi : metric.explanation}
+                  </p>
+                )}
               </div>
             </div>
           ))}
         </div>
+
+        {/* SGHHF in the News — Newspaper Coverage Gallery */}
+        <PressClippingsSection embedded />
       </div>
     </section>
   );

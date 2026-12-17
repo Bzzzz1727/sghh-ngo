@@ -10,22 +10,23 @@ export interface UpdateItem {
   summaryPlaceholderHi: string;
 }
 
-export interface TeamMemberPlaceholder {
+export interface LeadershipMember {
   id: string;
-  namePlaceholder: string;
-  rolePlaceholder: string;
-  group: "Trustees & Governance" | "Field Leadership" | "Advisory & Volunteers";
-  bioPlaceholder: string;
+  index: string;
+  name: string;
+  designation: string;
+  designationHi: string;
+  imageSrc?: string;
+  imageAlt?: string;
   plateCode: string;
 }
 
-export interface AnnualReportPlaceholder {
+export interface ReservedDocumentSlot {
   id: string;
-  fiscalYear: string;
+  code: string;
   title: string;
-  status: "Placeholder — Pending Upload";
-  fileMeta: string;
-  highlightsPlaceholder: string;
+  status: string;
+  note: string;
 }
 
 export const updatesData: UpdateItem[] = [
@@ -83,89 +84,59 @@ export const updatesData: UpdateItem[] = [
   },
 ];
 
-export const teamMembersData: TeamMemberPlaceholder[] = [
+export const leadershipMembersData: LeadershipMember[] = [
   {
-    id: "team-01",
-    namePlaceholder: "[Founder / Trustee Name Placeholder 01]",
-    rolePlaceholder: "[Managing Trustee / Chairperson — Placeholder]",
-    group: "Trustees & Governance",
-    bioPlaceholder:
-      "[Editable Bio Placeholder: Brief background, founding vision, and governance responsibilities.]",
-    plateCode: "TEAM-01",
+    id: "lead-01",
+    index: "01",
+    name: "Anoop Kumar Tiwari",
+    designation: "President",
+    designationHi: "अध्यक्ष",
+    plateCode: "SGHHF // 01",
   },
   {
-    id: "team-02",
-    namePlaceholder: "[Trustee Name Placeholder 02]",
-    rolePlaceholder: "[Trustee & Finance Stewardship — Placeholder]",
-    group: "Trustees & Governance",
-    bioPlaceholder:
-      "[Editable Bio Placeholder: Oversight of compliance, audit reporting, and transparency protocols.]",
-    plateCode: "TEAM-02",
+    id: "lead-02",
+    index: "02",
+    name: "Mahesh Kumar Trivedi",
+    designation: "Treasurer",
+    designationHi: "कोषाध्यक्ष",
+    imageSrc: "/images/leadership-mahesh-trivedi.jpg",
+    imageAlt:
+      "Mahesh Kumar Trivedi, Treasurer of Shree Ganga Helping Hands Foundation",
+    plateCode: "SGHHF // 02",
   },
   {
-    id: "team-03",
-    namePlaceholder: "[Coordinator Name Placeholder 03]",
-    rolePlaceholder: "[Director of Field Programmes — Placeholder]",
-    group: "Field Leadership",
-    bioPlaceholder:
-      "[Editable Bio Placeholder: Leading daily field teams, community consultations, and project documentation.]",
-    plateCode: "TEAM-03",
-  },
-  {
-    id: "team-04",
-    namePlaceholder: "[Coordinator Name Placeholder 04]",
-    rolePlaceholder: "[Volunteer & Community Liaison — Placeholder]",
-    group: "Field Leadership",
-    bioPlaceholder:
-      "[Editable Bio Placeholder: Onboarding volunteers, coordinating regional drives, and maintaining local partnerships.]",
-    plateCode: "TEAM-04",
-  },
-  {
-    id: "team-05",
-    namePlaceholder: "[Advisor / Documentary Lead Placeholder 05]",
-    rolePlaceholder: "[Research & Documentation Advisor — Placeholder]",
-    group: "Advisory & Volunteers",
-    bioPlaceholder:
-      "[Editable Bio Placeholder: Supporting ethical storytelling, consent protocols, and impact verification.]",
-    plateCode: "TEAM-05",
-  },
-  {
-    id: "team-06",
-    namePlaceholder: "[Regional Volunteer Lead Placeholder 06]",
-    rolePlaceholder: "[Regional Volunteer Coordinator — Placeholder]",
-    group: "Advisory & Volunteers",
-    bioPlaceholder:
-      "[Editable Bio Placeholder: Mobilising neighbourhood volunteers and grassroots logistics.]",
-    plateCode: "TEAM-06",
+    id: "lead-03",
+    index: "03",
+    name: "Adv. Anupam Tiwari",
+    designation: "Founder & Secretary",
+    designationHi: "संस्थापक एवं सचिव",
+    imageSrc: "/images/leadership-anupam-tiwari.jpg",
+    imageAlt:
+      "Adv. Anupam Tiwari, Founder and Secretary of Shree Ganga Helping Hands Foundation",
+    plateCode: "SGHHF // 03",
   },
 ];
 
-export const annualReportsData: AnnualReportPlaceholder[] = [
+export const reservedTransparencySlots: ReservedDocumentSlot[] = [
   {
-    id: "rep-2025-26",
-    fiscalYear: "FY [2025–2026]",
-    title: "Annual Activity & Audited Financial Report [Placeholder]",
-    status: "Placeholder — Pending Upload",
-    fileMeta: "PDF · [Size Placeholder] · Hindi / English",
-    highlightsPlaceholder:
-      "[Placeholder: Replace with summary of verified programmes, audited income/expenditure statements, and trustee sign-off.]",
+    id: "slot-12a",
+    code: "TAX REGISTRATION // 12A",
+    title: "12A Registration Certificate",
+    status: "Reserved — Document Pending Upload",
+    note: "SGHHF holds 12A registration. The official certificate copy and registration details will be published here once supplied.",
   },
   {
-    id: "rep-2024-25",
-    fiscalYear: "FY [2024–2025]",
-    title: "Annual Activity & Audited Financial Report [Placeholder]",
-    status: "Placeholder — Pending Upload",
-    fileMeta: "PDF · [Size Placeholder] · English",
-    highlightsPlaceholder:
-      "[Placeholder: Replace with previous year's verified report link once uploaded to /public/reports/.]",
+    id: "slot-80g",
+    code: "TAX REGISTRATION // 80G",
+    title: "80G Registration Certificate",
+    status: "Reserved — Document Pending Upload",
+    note: "SGHHF holds 80G registration. The official certificate copy and validity details will be published here once supplied.",
   },
   {
-    id: "rep-charter",
-    fiscalYear: "GOVERNANCE",
-    title: "Foundation Charter, Registration & Compliance Dossier [Placeholder]",
-    status: "Placeholder — Pending Upload",
-    fileMeta: "PDF · [Size Placeholder] · Statutory Record",
-    highlightsPlaceholder:
-      "[Placeholder: Space for Trust Deed / MOA summary and verified statutory records.]",
+    id: "slot-reports",
+    code: "FUTURE ARCHIVE // STATEMENTS",
+    title: "Annual Reports & Financial Statements",
+    status: "Not Currently Prepared",
+    note: "The foundation does not currently prepare annual reports or published financial statements. Future documents will be archived in this space.",
   },
 ];

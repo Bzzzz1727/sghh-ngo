@@ -33,14 +33,14 @@ export function SghhfLogo({
   return (
     <span
       className={`inline-flex items-center select-none ${
-        isFooter ? "gap-3" : "gap-3.5 sm:gap-4"
+        isFooter ? "gap-3" : "gap-2.5 sm:gap-4"
       }`}
     >
       <span
         className={`relative shrink-0 inline-flex items-center justify-center ${
           isFooter
             ? "h-12 w-12 sm:h-14 sm:w-14"
-            : "h-11 w-11 sm:h-12 sm:w-12"
+            : "h-9 w-9 sm:h-12 sm:w-12"
         }`}
       >
         <Image
@@ -60,16 +60,16 @@ export function SghhfLogo({
             className={`font-display tracking-[-0.03em] ${textColor} ${
               isFooter
                 ? "font-semibold text-base sm:text-lg"
-                : "font-bold text-[17px] sm:text-[19px]"
+                : "font-bold text-[15px] sm:text-[19px]"
             }`}
           >
             Shree Ganga
           </span>
           <span
-            className={`font-mono uppercase tracking-[0.18em] ${mutedColor} ${
+            className={`font-mono uppercase ${mutedColor} ${
               isFooter
-                ? "text-[9px] mt-1"
-                : "text-[8.5px] sm:text-[9.5px] mt-1.5"
+                ? "text-[9px] tracking-[0.18em] mt-1"
+                : "text-[7.5px] sm:text-[9.5px] tracking-[0.11em] sm:tracking-[0.18em] mt-1 sm:mt-1.5"
             }`}
           >
             Helping Hands Foundation

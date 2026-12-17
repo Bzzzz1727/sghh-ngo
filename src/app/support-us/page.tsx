@@ -1,24 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, Clock, FileText, ShieldCheck } from "lucide-react";
 import { PageHeader } from "@/components/editorial/PageHeader";
 import { VerifiedBankPanel } from "@/components/donations/VerifiedBankPanel";
-import { siteIdentity, supportContent } from "@/data/siteContent";
+import { donationBankDetails, supportContent } from "@/data/siteContent";
+import { reservedTransparencySlots } from "@/data/updates";
 
 export const metadata: Metadata = {
   title: "Support Us & Transparency",
   description:
-    "Verified banking details, financial stewardship placeholders, and transparency notes for Shree Ganga Helping Hands Foundation.",
+    "Verified Punjab National Bank details, 12A/80G certificate reserve, and transparency policy for Shree Ganga Helping Hands Foundation.",
 };
 
 export default function SupportUsPage() {
   return (
     <>
       <PageHeader
-        code="SUPPORT US // STEWARDSHIP & TRANSPARENCY"
+        code="SUPPORT US // DONATIONS & TRANSPARENCY"
+        codeHi="सहयोग // दान एवं पारदर्शिता"
         title="Accountable care, sustained together."
+        titleHi="पारदर्शी और जवाबदेह सामुदायिक सहयोग।"
         subtitle={supportContent.intro}
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Support Us" }]}
+        subtitleHi="हमारे सत्यापित पंजाब नेशनल बैंक खाते में प्रत्यक्ष बैंक हस्तांतरण द्वारा श्री गंगा हेल्पिंग हैंड्स फाउंडेशन का सहयोग करें।"
+        breadcrumbs={[
+          { label: "Home", labelHi: "मुख्य पृष्ठ", href: "/" },
+          { label: "Support Us", labelHi: "पारदर्शिता" },
+        ]}
       />
 
       {/* Verified Banking Section */}
@@ -38,55 +45,68 @@ export default function SupportUsPage() {
               Open Donate Page <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
-          <VerifiedBankPanel compact />
+          <VerifiedBankPanel />
         </div>
       </section>
 
-      {/* Transparency & Allocation Section */}
+      {/* Tax Registrations & Future Transparency Documents */}
       <section className="bg-stone py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 space-y-12">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between border-b border-ink/12 pb-6">
             <div>
               <p className="type-meta text-ochre">
-                02 // TRANSPARENCY FRAMEWORK
+                02 // TAX REGISTRATIONS &amp; FUTURE DOCUMENTS
               </p>
               <h2 className="mt-2 type-section-heading text-ink">
-                Fund allocation & records.
+                12A, 80G &amp; Transparency Archive
               </h2>
             </div>
             <Link
               href="/annual-reports"
               className="type-btn inline-flex items-center gap-2 text-ink hover:text-ochre transition-colors"
             >
-              View Annual Reports <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              Reserved Documents Space <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
 
           <div className="grid md:grid-cols-3 border-t border-l border-ink/15 bg-paper">
-            {supportContent.transparencyMetricsPlaceholder.map((item) => (
+            {reservedTransparencySlots.map((slot) => (
               <div
-                key={item.label}
-                className="border-r border-b border-ink/15 p-8 space-y-3"
+                key={slot.id}
+                className="border-r border-b border-ink/15 p-8 flex flex-col justify-between gap-8"
               >
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-river">
-                  {item.label}
-                </p>
-                <p className="type-stat text-5xl text-ink">{item.value}</p>
-                <p className="text-xs text-ink/65 leading-relaxed">{item.note}</p>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-river">
+                      {slot.code}
+                    </span>
+                    <FileText className="h-4 w-4 text-ink/40" aria-hidden="true" />
+                  </div>
+                  <h3 className="type-sub-heading text-xl text-ink">
+                    {slot.title}
+                  </h3>
+                  <p className="text-sm text-ink/75 leading-relaxed">
+                    {slot.note}
+                  </p>
+                </div>
+
+                <div className="border-t border-ink/12 pt-4 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ochre">
+                  <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{slot.status}</span>
+                </div>
               </div>
             ))}
           </div>
 
           <div className="border-l-2 border-ochre bg-paper p-6 sm:p-8 flex items-start gap-4">
             <ShieldCheck className="h-5 w-5 text-ochre shrink-0 mt-0.5" aria-hidden="true" />
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <p className="font-mono text-xs uppercase tracking-[0.16em] text-ink">
-                Statutory & Registration Placeholders
+                Receipts &amp; Financial Statements Notice
               </p>
-              <p className="text-sm text-ink/75">
-                {siteIdentity.registrationPlaceholder.legalStatus} ·{" "}
-                {siteIdentity.registrationPlaceholder.registrationNumber} ·{" "}
-                {siteIdentity.registrationPlaceholder.taxExemption}
+              <p className="text-sm text-ink/75 leading-relaxed">
+                {donationBankDetails.receiptNotice}{" "}
+                {donationBankDetails.transparencyPolicy.summary}
               </p>
             </div>
           </div>

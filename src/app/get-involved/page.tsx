@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHeader } from "@/components/editorial/PageHeader";
-import { IntakeForm } from "@/components/forms/IntakeForm";
+import { VolunteerSectionWorkspace } from "@/components/forms/VolunteerSectionWorkspace";
+import { PartnershipSectionWorkspace } from "@/components/forms/PartnershipSectionWorkspace";
 
 export const metadata: Metadata = {
   title: "Get Involved",
@@ -15,9 +16,15 @@ export default function GetInvolvedPage() {
     <>
       <PageHeader
         code="PARTICIPATE // GET INVOLVED"
+        codeHi="सहभागिता // जुड़ें"
         title="Be part of something that matters."
-        subtitle="Collective care becomes resilient when ordinary citizens, professionals, and civic institutions step forward together."
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Get Involved" }]}
+        titleHi="सार्थक बदलाव की पहल का हिस्सा बनें।"
+        subtitle="Collective care becomes resilient when ordinary citizens, educators, institutions, and community groups step forward together."
+        subtitleHi="जब नागरिक, शिक्षक, संस्थान और सामुदायिक समूह एक साथ आगे आते हैं, तो सामूहिक सहयोग सशक्त बनता है।"
+        breadcrumbs={[
+          { label: "Home", labelHi: "मुख्य पृष्ठ", href: "/" },
+          { label: "Get Involved", labelHi: "सहभागिता" },
+        ]}
       />
 
       {/* Participation Pathways (Brand River Slate Contrast) */}
@@ -29,18 +36,18 @@ export default function GetInvolvedPage() {
                 01
               </span>
               <h2 className="type-sub-heading text-2xl text-paper">
-                Volunteer in Field & Archive
+                Volunteer With Us
               </h2>
-              <p className="type-body text-sm text-paper/75">
-                [Placeholder: Contribute weekly field hours, local coordination, documentary photography, or translation support.]
+              <p className="type-body text-sm text-paper/80">
+                Join outside the existing team across Community Outreach, Education &amp; Mentorship, Events &amp; Campaigns, or Creative &amp; Digital Support.
               </p>
             </div>
-            <Link
-              href="/volunteer"
+            <a
+              href="#volunteer-with-us"
               className="type-btn inline-flex items-center gap-2 text-paper hover:text-[#E59D5C] transition-colors"
             >
-              Volunteer Page <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
+              Volunteer Application <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
           </div>
 
           <div className="py-8 md:py-10 md:px-8 flex flex-col justify-between gap-8">
@@ -49,18 +56,18 @@ export default function GetInvolvedPage() {
                 02
               </span>
               <h2 className="type-sub-heading text-2xl text-paper">
-                Institutional Partnerships
+                Partner With Us
               </h2>
-              <p className="type-body text-sm text-paper/75">
-                [Placeholder: Collaborate as a civic collective, educational campus, or CSR partner on sustained projects.]
+              <p className="type-body text-sm text-paper/80">
+                Collaborate as an NGO, school, college, company, community group, or individual on initiatives, education, awareness, and welfare activities.
               </p>
             </div>
-            <Link
-              href="/partnerships"
+            <a
+              href="#partner-with-us"
               className="type-btn inline-flex items-center gap-2 text-paper hover:text-[#E59D5C] transition-colors"
             >
-              Partnership Enquiry <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
+              Let&apos;s Create Change Together <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
           </div>
 
           <div className="py-8 md:py-10 md:pl-8 flex flex-col justify-between gap-8">
@@ -69,29 +76,29 @@ export default function GetInvolvedPage() {
                 03
               </span>
               <h2 className="type-sub-heading text-2xl text-paper">
-                Direct Support & Stewardship
+                Direct Support &amp; Stewardship
               </h2>
               <p className="type-body text-sm text-paper/75">
-                [Placeholder: Sustain ongoing drives through verified PNB banking and transparent public stewardship.]
+                Support community initiatives directly through our verified Punjab National Bank (PNB) transfer details and transparency overview.
               </p>
             </div>
             <Link
               href="/donate"
               className="type-btn inline-flex items-center gap-2 text-[#E59D5C] hover:text-paper transition-colors"
             >
-              Donate & Bank Details <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              Donate &amp; Bank Details <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Dual Forms Section */}
-      <section className="bg-paper py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 grid gap-14 lg:grid-cols-2">
-          <IntakeForm kind="volunteer" />
-          <IntakeForm kind="partnership" />
-        </div>
-      </section>
+      {/* Volunteer With Us Subsection */}
+      <div id="volunteer-with-us" className="scroll-mt-20">
+        <VolunteerSectionWorkspace />
+      </div>
+
+      {/* Dedicated Partner With Us Subsection */}
+      <PartnershipSectionWorkspace surface="stone" />
     </>
   );
 }
