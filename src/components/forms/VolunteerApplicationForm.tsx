@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
 import { volunteerOpportunities } from "@/data/siteContent";
 import { useLanguage } from "@/components/layout/ScriptProvider";
+import { FormConsentCheckbox } from "./FormConsentCheckbox";
 
 interface VolunteerApplicationFormProps {
   id?: string;
@@ -509,29 +510,18 @@ export function VolunteerApplicationForm({
             )}
           </div>
 
-          <div>
-            <label className="flex items-start gap-3 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={values.consent}
-                onChange={(e) =>
-                  setValues({ ...values, consent: e.target.checked })
-                }
-                className="mt-1 h-4 w-4 accent-ochre"
-              />
-              <span className="text-xs text-ink/75 leading-relaxed">
-                {isHi
-                  ? "मैं सहमति देता/देती हूँ कि इस फ़ॉर्म में दी गई जानकारी का उपयोग श्री गंगा हेल्पिंग हैंड्स फाउंडेशन द्वारा मेरे स्वयंसेवक आवेदन की समीक्षा और उत्तर देने के लिए किया जाएगा।"
-                  : "I consent to Shree Ganga Helping Hands Foundation storing and using the information submitted in this form solely to review and respond to my volunteer application."}
-              </span>
-            </label>
-            {fieldErrors.consent && (
-              <p className="mt-1.5 flex items-center gap-1.5 font-mono text-[11px] text-ochre">
-                <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                {fieldErrors.consent}
-              </p>
-            )}
-          </div>
+          <FormConsentCheckbox
+            id={`${id}-consent`}
+            checked={values.consent}
+            onChange={(checked) => {
+              setValues({ ...values, consent: checked });
+              if (checked) {
+                setFieldErrors((prev) => ({ ...prev, consent: undefined }));
+              }
+            }}
+            error={fieldErrors.consent}
+            isHi={isHi}
+          />
 
           <div className="pt-2 flex flex-wrap items-center gap-4">
             <button

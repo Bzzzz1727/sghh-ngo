@@ -61,6 +61,6 @@ export const footerNavigation = {
   ],
   legal: [
     { label: "Privacy Policy", labelHi: "गोपनीयता नीति", href: "/privacy-policy" },
-    { label: "Terms of Use", labelHi: "उपयोग की शर्तें", href: "/terms" },
+    { label: "Terms & Conditions", labelHi: "नियम एवं शर्तें", href: "/terms" },
   ],
 };

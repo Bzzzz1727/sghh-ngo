@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { CheckCircle2, AlertCircle } from "lucide-react";
 import { useLanguage } from "@/components/layout/ScriptProvider";
+import { FormConsentCheckbox } from "./FormConsentCheckbox";
 
 export type FormKind = "volunteer" | "partnership" | "contact";
 
@@ -504,29 +505,18 @@ export function IntakeForm({ kind, heading, description }: IntakeFormProps) {
             )}
           </div>
 
-          <div>
-            <label className="flex items-start gap-3 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={values.consent}
-                onChange={(e) =>
-                  setValues({ ...values, consent: e.target.checked })
-                }
-                className="mt-1 h-4 w-4 accent-ochre"
-              />
-              <span className="text-xs text-ink/70 leading-relaxed">
-                {isHi
-                  ? "मैं सहमत हूँ कि इस फ़ॉर्म में दी गई जानकारी का उपयोग श्री गंगा हेल्पिंग हैंड्स फाउंडेशन द्वारा मेरे संदेश का उत्तर देने के लिए किया जाएगा।"
-                  : "I consent to Shree Ganga Helping Hands Foundation using the contact details provided here to review and respond to my message."}
-              </span>
-            </label>
-            {errors.consent && (
-              <p className="mt-1.5 flex items-center gap-1.5 font-mono text-[11px] text-ochre">
-                <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                {errors.consent}
-              </p>
-            )}
-          </div>
+          <FormConsentCheckbox
+            id={`${kind}-consent`}
+            checked={values.consent}
+            onChange={(checked) => {
+              setValues({ ...values, consent: checked });
+              if (checked) {
+                setErrors((prev) => ({ ...prev, consent: undefined }));
+              }
+            }}
+            error={errors.consent}
+            isHi={isHi}
+          />
 
           <div className="pt-2">
             <button
