@@ -9,7 +9,6 @@ import {
   aboutSectionContent,
   siteIdentity,
 } from "@/data/siteContent";
-import { DocumentaryPlate } from "@/components/editorial/DocumentaryPlate";
 import { useLanguage } from "@/components/layout/ScriptProvider";
 
 export function AboutSection() {
@@ -225,36 +224,63 @@ export function AboutSection() {
             </div>
           </div>
 
-          {/* Right: Single Intentional Editorial Plate */}
+          {/* Right: Editorial Foundation Dossier Panel */}
           <div className="lg:col-span-5">
-            <div ref={plate1Ref} className="will-change-transform">
-              <DocumentaryPlate
-                code={
-                  isHi
+            <div
+              ref={plate1Ref}
+              className="border-t lg:border-t-0 lg:border-l border-paper/15 pt-8 lg:pt-0 lg:pl-10 space-y-8 will-change-transform"
+            >
+              <div className="space-y-3">
+                <p className="type-meta text-[#E59D5C]">
+                  {isHi
                     ? aboutSectionContent.plate.codeHi
-                    : aboutSectionContent.plate.code
-                }
-                aspect={
-                  isHi
-                    ? aboutSectionContent.plate.aspectHi
-                    : aboutSectionContent.plate.aspect
-                }
-                aspectClass="aspect-[4/5]"
-                caption={
-                  isHi
-                    ? aboutSectionContent.plate.captionHi
-                    : aboutSectionContent.plate.caption
-                }
-                locationMeta={
-                  isHi
-                    ? aboutSectionContent.plate.locationMetaHi
-                    : aboutSectionContent.plate.locationMeta
-                }
-                tone="river"
-                captionTone="light"
-                hideCaption
-                clipReveal={false}
-              />
+                    : aboutSectionContent.plate.code}
+                </p>
+                <blockquote className="type-editorial-quote text-2xl sm:text-[1.65rem] leading-snug text-paper">
+                  {isHi
+                    ? `“${aboutSectionContent.plate.captionHi}”`
+                    : `“${aboutSectionContent.plate.caption}”`}
+                </blockquote>
+              </div>
+
+              <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-paper/15 pt-6">
+                <div>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-paper/55">
+                    {isHi ? "संस्था" : "Organisation"}
+                  </dt>
+                  <dd className="mt-1 text-sm text-paper/90">
+                    {isHi ? "SGHHF" : siteIdentity.shortName}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-paper/55">
+                    {isHi ? "पंजीकरण पहचान" : "Unique ID"}
+                  </dt>
+                  <dd className="mt-1 font-mono text-xs text-paper/90">
+                    {siteIdentity.uniqueId}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-paper/55">
+                    {isHi ? "स्थापना तिथि" : "Established"}
+                  </dt>
+                  <dd className="mt-1 text-sm text-paper/90">
+                    {isHi
+                      ? siteIdentity.establishedDateHi
+                      : siteIdentity.establishedDate}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-paper/55">
+                    {isHi ? "कार्यक्षेत्र" : "Reach"}
+                  </dt>
+                  <dd className="mt-1 text-sm text-paper/90">
+                    {isHi
+                      ? siteIdentity.geographicalReachHi
+                      : siteIdentity.geographicalReach}
+                  </dd>
+                </div>
+              </dl>
             </div>
           </div>
         </div>

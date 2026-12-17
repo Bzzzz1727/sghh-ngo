@@ -494,7 +494,7 @@ export function VolunteerApplicationForm({
                   setValues({ ...values, city: e.target.value })
                 }
                 placeholder={
-                  isHi ? "जैसे: लखनऊ, उन्नाव, कानपुर" : "e.g. Lucknow, Unnao, Kanpur"
+                  isHi ? "जैसे: लखनऊ, कानपुर, उत्तर प्रदेश" : "e.g. Lucknow, Kanpur, Uttar Pradesh"
                 }
                 className="w-full border border-ink/20 bg-paper px-4 py-3 text-sm text-ink placeholder:text-ink/35 focus:border-ochre"
               />

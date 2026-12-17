@@ -174,29 +174,59 @@ export function OurWorkSection() {
                 className="group w-[84vw] sm:w-[68vw] lg:w-[74vw] xl:w-[62vw] shrink-0 snap-center lg:snap-none flex flex-col lg:grid lg:grid-cols-12 gap-5 lg:gap-8 lg:items-center border-t border-ink/15 pt-6 lg:pt-8"
               >
                 <div data-h-media className="lg:col-span-7 overflow-hidden">
-                  <Link href={item.href} className="block">
-                    <DocumentaryPlate
-                      code={item.plateCode}
-                      aspect={
-                        lang === "hi" ? "सामुदायिक पहल" : "Community Initiative"
-                      }
-                      aspectClass="aspect-[16/10]"
-                      imageSrc={item.imageSrc}
-                      imageAlt={item.imageAlt}
-                      imageFit={item.imageFit}
-                      caption={
-                        lang === "hi" && item.imageCaptionHi
-                          ? item.imageCaptionHi
-                          : item.imageCaption
-                      }
-                      locationMeta={
-                        lang === "hi" ? item.locationHi : item.location
-                      }
-                      tone={item.tone}
-                      hideCaption
-                      clipReveal={false}
-                    />
-                  </Link>
+                  {item.imageSrc ? (
+                    <Link href={item.href} className="block">
+                      <DocumentaryPlate
+                        code={item.plateCode}
+                        aspect={
+                          lang === "hi" ? "सामुदायिक पहल" : "Community Initiative"
+                        }
+                        aspectClass="aspect-[16/10]"
+                        imageSrc={item.imageSrc}
+                        imageAlt={item.imageAlt}
+                        imageFit={item.imageFit}
+                        caption={
+                          lang === "hi" && item.imageCaptionHi
+                            ? item.imageCaptionHi
+                            : item.imageCaption
+                        }
+                        locationMeta={
+                          lang === "hi" ? item.locationHi : item.location
+                        }
+                        tone={item.tone}
+                        hideCaption
+                        clipReveal={false}
+                      />
+                    </Link>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className="block border border-ink/15 bg-paper p-8 sm:p-10 lg:p-12 transition-colors hover:border-earth/50"
+                    >
+                      <div className="space-y-6">
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/12 pb-3">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-river">
+                            {item.plateCode}
+                          </span>
+                          {(lang === "hi" ? item.locationHi : item.location) && (
+                            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink/65">
+                              {lang === "hi" ? item.locationHi : item.location}
+                            </span>
+                          )}
+                        </div>
+                        <p className="type-editorial-quote text-2xl sm:text-3xl leading-snug text-ink">
+                          {lang === "hi" && item.imageCaptionHi
+                            ? item.imageCaptionHi
+                            : item.imageCaption}
+                        </p>
+                        <div className="border-t border-ink/12 pt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-ink/55">
+                          {lang === "hi"
+                            ? "सामुदायिक पहल · श्री गंगा हेल्पिंग हैंड्स फाउंडेशन"
+                            : "Community Initiative · Shree Ganga Helping Hands Foundation"}
+                        </div>
+                      </div>
+                    </Link>
+                  )}
                 </div>
 
                 <div className="lg:col-span-5 space-y-3 lg:space-y-5 lg:pr-4">

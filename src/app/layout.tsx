@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     "Shree Ganga Helping Hands Foundation",
     "SGHHF",
     "Indian NGO",
-    "Unnao UP",
+    "Uttar Pradesh",
     "Community Care",
     "Volunteer",
     "Donate",

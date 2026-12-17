@@ -65,6 +65,8 @@ export function LeadershipSection({
   }, [lang]);
 
   const surfaceClass = surface === "stone" ? "bg-stone/45" : "bg-paper";
+  const typographyLeaders = leadershipMembersData.filter((m) => !m.imageSrc);
+  const portraitLeaders = leadershipMembersData.filter((m) => Boolean(m.imageSrc));
 
   return (
     <section
@@ -74,7 +76,7 @@ export function LeadershipSection({
       className={`border-b border-ink/12 ${surfaceClass} py-16 sm:py-24 lg:py-28 ${className}`}
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between border-b border-ink/12 pb-6 mb-12 sm:mb-14">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between border-b border-ink/12 pb-6 mb-10 sm:mb-12">
           <div className="space-y-3">
             <p className="type-meta text-ochre">
               {isHi ? sectionCodeHi : sectionCode}
@@ -98,77 +100,67 @@ export function LeadershipSection({
           )}
         </div>
 
-        <div
-          ref={gridRef}
-          className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {leadershipMembersData.map((member) => (
-            <article
-              key={member.id}
-              data-leader-card
-              className="group space-y-5 will-change-transform"
-            >
-              <div className="relative w-full aspect-[4/5] overflow-hidden rounded-md border border-ink/12 bg-stone">
-                {member.imageSrc ? (
-                  <Image
-                    src={member.imageSrc}
-                    alt={
-                      member.imageAlt || `${member.name} — ${member.designation}`
-                    }
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                  />
-                ) : (
-                  <div className="absolute inset-0 flex flex-col justify-between p-6 sm:p-7 bg-gradient-to-b from-stone to-paper/80 text-ink">
-                    <div className="flex items-center justify-between border-b border-ink/12 pb-3">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink/55">
-                        {member.index} · {isHi ? member.designationHi : member.designation}
-                      </span>
-                      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ochre">
-                        SGHHF
-                      </span>
-                    </div>
-
-                    <div className="my-auto flex flex-col items-center gap-4 text-center">
-                      <span className="flex h-20 w-20 items-center justify-center rounded-full border border-ink/20 bg-paper font-display text-2xl tracking-wide text-ink/80">
-                        {member.name
-                          .split(" ")
-                          .filter(Boolean)
-                          .slice(0, 2)
-                          .map((part) => part[0])
-                          .join("")}
-                      </span>
-                      <div className="space-y-1">
-                        <p className="type-sub-heading text-lg text-ink">
-                          {member.name}
-                        </p>
-                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/55">
-                          {isHi ? member.designationHi : member.designation}
-                        </p>
-                      </div>
-                    </div>
-
-                    <span className="border-t border-ink/12 pt-3 font-mono text-[9px] uppercase tracking-[0.16em] text-ink/50 text-center">
-                      {isHi
-                        ? "श्री गंगा हेल्पिंग हैंड्स फाउंडेशन"
-                        : "Shree Ganga Helping Hands Foundation"}
-                    </span>
+        <div ref={gridRef} className="space-y-12">
+          {typographyLeaders.length > 0 && (
+            <div className="divide-y divide-ink/12 border-b border-ink/15">
+              {typographyLeaders.map((member) => (
+                <article
+                  key={member.id}
+                  data-leader-card
+                  className="py-6 sm:py-7 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 will-change-transform"
+                >
+                  <div className="space-y-1.5">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ochre">
+                      {member.index} ·{" "}
+                      {isHi ? member.designationHi : member.designation}
+                    </p>
+                    <h3 className="type-sub-heading text-2xl sm:text-3xl text-ink">
+                      {member.name}
+                    </h3>
                   </div>
-                )}
-              </div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink/55">
+                    {isHi
+                      ? "श्री गंगा हेल्पिंग हैंड्स फाउंडेशन"
+                      : "Shree Ganga Helping Hands Foundation"}
+                  </p>
+                </article>
+              ))}
+            </div>
+          )}
 
-              <div className="border-b border-ink/15 pb-5 space-y-1.5">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ochre">
-                  {member.index} ·{" "}
-                  {isHi ? member.designationHi : member.designation}
-                </p>
-                <h3 className="type-sub-heading text-2xl sm:text-[1.65rem] text-ink">
-                  {member.name}
-                </h3>
-              </div>
-            </article>
-          ))}
+          {portraitLeaders.length > 0 && (
+            <div className="grid gap-10 sm:grid-cols-2 max-w-4xl">
+              {portraitLeaders.map((member) => (
+                <article
+                  key={member.id}
+                  data-leader-card
+                  className="group space-y-5 will-change-transform"
+                >
+                  <div className="relative w-full aspect-[4/5] overflow-hidden rounded-md border border-ink/12 bg-stone">
+                    <Image
+                      src={member.imageSrc as string}
+                      alt={
+                        member.imageAlt || `${member.name} — ${member.designation}`
+                      }
+                      fill
+                      sizes="(max-width: 640px) 100vw, 440px"
+                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                    />
+                  </div>
+
+                  <div className="border-b border-ink/15 pb-5 space-y-1.5">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ochre">
+                      {member.index} ·{" "}
+                      {isHi ? member.designationHi : member.designation}
+                    </p>
+                    <h3 className="type-sub-heading text-2xl sm:text-[1.65rem] text-ink">
+                      {member.name}
+                    </h3>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

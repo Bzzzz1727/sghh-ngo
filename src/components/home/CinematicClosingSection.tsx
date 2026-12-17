@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import {
   motion,
@@ -15,29 +14,11 @@ import { ArrowUpRight } from "lucide-react";
 import { cinematicClosingContent } from "@/data/siteContent";
 import { useLanguage } from "@/components/layout/ScriptProvider";
 
-interface CinematicClosingSectionProps {
-  /** Optional authentic SGHHF documentary photograph path in /public/images/ */
-  imageSrc?: string;
-  imageAlt?: string;
-}
-
-export function CinematicClosingSection({
-  imageSrc,
-  imageAlt = "Community members and volunteers with Shree Ganga Helping Hands Foundation",
-}: CinematicClosingSectionProps) {
+export function CinematicClosingSection() {
   const { lang } = useLanguage();
   const prefersReduced = useReducedMotion();
   const containerRef = useRef<HTMLElement>(null);
-  const [isMobile, setIsMobile] = useState(false);
   const [ctaInteractive, setCtaInteractive] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const update = () => setIsMobile(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -57,19 +38,6 @@ export function CinematicClosingSection({
     }
   });
 
-  // Scroll-driven background zoom & subtle depth drift (simplified on mobile)
-  const bgScale = useTransform(
-    smoothProgress,
-    [0, 1],
-    [1, isMobile ? 1.06 : 1.14]
-  );
-  const bgY = useTransform(
-    smoothProgress,
-    [0, 1],
-    ["0%", isMobile ? "-2%" : "-4.5%"]
-  );
-  const overlayDarkness = useTransform(smoothProgress, [0, 0.55, 0.85], [0.42, 0.58, 0.68]);
-
   // Phase 1: Progressive line-by-line editorial statement ("CHANGE BEGINS / WHEN WE / CARE.")
   const line1Opacity = useTransform(smoothProgress, [0.03, 0.15], [0, 1]);
   const line1Y = useTransform(smoothProgress, [0.03, 0.15], [26, 0]);
@@ -86,7 +54,7 @@ export function CinematicClosingSection({
   const phase1GroupOpacity = useTransform(smoothProgress, [0.5, 0.6], [1, 0]);
   const phase1GroupY = useTransform(smoothProgress, [0.5, 0.6], [0, -24]);
 
-  // Phase 2: Final CTA ("BE PART OF THE CHANGE." + Support Our Work & Get Involved)
+  // Phase 2: Final Call to Action ("BE PART OF THE CHANGE.")
   const phase2Opacity = useTransform(
     smoothProgress,
     [0.56, 0.68, 0.87, 0.96],
@@ -96,7 +64,6 @@ export function CinematicClosingSection({
 
   // Phase 3: Seamless dissolve into SiteFooter's Stone background (#F0E8D9)
   const footerTransitionOpacity = useTransform(smoothProgress, [0.85, 1], [0, 1]);
-  const plateMetaOpacity = useTransform(smoothProgress, [0, 0.78, 0.9], [0.65, 0.65, 0]);
 
   const statementLines =
     lang === "hi"
@@ -112,7 +79,9 @@ export function CinematicClosingSection({
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 py-24 sm:py-32 space-y-12">
           <p className="type-meta text-[#E59D5C]">
-            {cinematicClosingContent.plateCode}
+            {lang === "hi"
+              ? cinematicClosingContent.finalEyebrowHi
+              : cinematicClosingContent.finalEyebrow}
           </p>
 
           <h2 className="type-hero text-paper max-w-5xl">
@@ -161,7 +130,6 @@ export function CinematicClosingSection({
           </div>
         </div>
 
-        {/* Smooth tone bridge into Stone footer */}
         <div
           aria-hidden="true"
           className="h-24 w-full bg-gradient-to-b from-river-deep to-stone"
@@ -174,52 +142,10 @@ export function CinematicClosingSection({
     <section
       ref={containerRef}
       aria-label="Closing foundation statement"
-      className="relative h-[195vh] md:h-[260vh] bg-[#0F1B1C] text-paper"
+      className="relative h-[190vh] md:h-[245vh] bg-river-deep text-paper"
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex items-center justify-center">
-        {/* Background Documentary Visual Layer (Zoom + Depth Shift) */}
-        <motion.div
-          style={{ scale: bgScale, y: bgY }}
-          className="absolute -inset-6 will-change-transform"
-          aria-hidden="true"
-        >
-          {imageSrc ? (
-            <Image
-              src={imageSrc}
-              alt={imageAlt}
-              fill
-              sizes="100vw"
-              className="object-cover"
-            />
-          ) : (
-            /* Minimalist atmospheric documentary matte grounded in SGHHF's Deep River Slate & Saffron Ochre */
-            <div className="relative h-full w-full bg-[#111D1E]">
-              <div
-                className="absolute inset-0 opacity-90"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(ellipse 80% 60% at 50% 62%, rgba(47, 126, 134, 0.28) 0%, rgba(24, 41, 43, 0.55) 48%, rgba(12, 20, 21, 0.96) 100%)",
-                }}
-              />
-              <div
-                className="absolute inset-0 opacity-60"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(circle at 22% 30%, rgba(185, 106, 41, 0.16) 0%, transparent 52%)",
-                }}
-              />
-            </div>
-          )}
-        </motion.div>
-
-        {/* Subtle Dark Readability Overlay */}
-        <motion.div
-          aria-hidden="true"
-          style={{ opacity: overlayDarkness }}
-          className="absolute inset-0 bg-[#0C1314]"
-        />
-
-        {/* Editorial Content Container */}
+        {/* Typographic Content Container */}
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
           {/* Phase 1: Progressive Line-by-Line Statement */}
           <motion.div
@@ -302,23 +228,6 @@ export function CinematicClosingSection({
             </div>
           </motion.div>
         </div>
-
-        {/* Quiet Documentary Frame Reference */}
-        {!imageSrc && (
-          <motion.div
-            style={{ opacity: plateMetaOpacity }}
-            className="pointer-events-none absolute bottom-6 left-5 right-5 sm:left-8 sm:right-8 lg:left-12 lg:right-12 z-10 flex flex-wrap items-center justify-between gap-2"
-          >
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-paper/45">
-              {cinematicClosingContent.plateCode}
-            </span>
-            <span className="font-mono text-[10px] text-paper/40 hidden sm:inline">
-              {lang === "hi"
-                ? cinematicClosingContent.closingFooterMetaHi
-                : cinematicClosingContent.closingFooterMeta}
-            </span>
-          </motion.div>
-        )}
 
         {/* Phase 3: Seamless Dissolve into SiteFooter Stone Background (#F0E8D9) */}
         <motion.div

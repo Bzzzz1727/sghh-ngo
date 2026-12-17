@@ -101,17 +101,35 @@ export default function OurWorkPage() {
                 <article className="flex flex-col justify-between h-full">
                   <div className="space-y-6">
                     <Link href={`/our-work/${project.slug}`} className="block">
-                      <DocumentaryPlate
-                        code={project.plate.code}
-                        aspect={project.plate.aspect}
-                        aspectClass="aspect-[16/10]"
-                        imageSrc={project.plate.imageSrc}
-                        imageAlt={project.plate.imageAlt}
-                        imageFit={project.plate.imageFit}
-                        caption={project.plate.caption}
-                        locationMeta={project.location}
-                        tone={project.plate.tone}
-                      />
+                      {project.plate.imageSrc ? (
+                        <DocumentaryPlate
+                          code={project.plate.code}
+                          aspect={project.plate.aspect}
+                          aspectClass="aspect-[16/10]"
+                          imageSrc={project.plate.imageSrc}
+                          imageAlt={project.plate.imageAlt}
+                          imageFit={project.plate.imageFit}
+                          caption={project.plate.caption}
+                          locationMeta={project.location}
+                          tone={project.plate.tone}
+                        />
+                      ) : (
+                        <div className="border border-ink/15 bg-stone/55 p-8 sm:p-10 space-y-5">
+                          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/12 pb-3">
+                            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-river">
+                              {project.plate.code}
+                            </span>
+                            {project.location && (
+                              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink/60">
+                                {project.location}
+                              </span>
+                            )}
+                          </div>
+                          <p className="type-editorial-quote text-xl sm:text-2xl leading-snug text-ink">
+                            {project.plate.caption}
+                          </p>
+                        </div>
+                      )}
                     </Link>
 
                     <div className="space-y-4">

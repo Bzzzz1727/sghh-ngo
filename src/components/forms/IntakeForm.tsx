@@ -69,8 +69,8 @@ const formMeta: Record<
       "अपनी उपलब्धता और योगदान के क्षेत्र साझा करें।",
     orgLabel: "City / Neighbourhood",
     orgLabelHi: "शहर / क्षेत्र",
-    orgPlaceholder: "e.g. Lucknow, Unnao, Kanpur",
-    orgPlaceholderHi: "जैसे: लखनऊ, उन्नाव, कानपुर",
+    orgPlaceholder: "e.g. Lucknow, Uttar Pradesh",
+    orgPlaceholderHi: "जैसे: लखनऊ, उत्तर प्रदेश",
     interestLabel: "Preferred Participation Area",
     interestLabelHi: "पसंदीदा सहभागिता क्षेत्र",
     interestOptions: [

@@ -4,8 +4,7 @@ import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { gsap, EASE_CINEMATIC } from "@/lib/gsap";
-import { heroContent } from "@/data/siteContent";
-import { DocumentaryPlate } from "@/components/editorial/DocumentaryPlate";
+import { heroContent, siteIdentity } from "@/data/siteContent";
 import { KineticText } from "@/components/motion/KineticText";
 import { useLanguage } from "@/components/layout/ScriptProvider";
 
@@ -196,27 +195,55 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Clip-Masked & Scroll-Zooming Documentary Photograph */}
-        <div className="mt-14 sm:mt-20 overflow-hidden">
-          <div ref={mediaParallaxRef} className="will-change-transform">
-            <DocumentaryPlate
-              code={lang === "hi" ? heroContent.plate.codeHi : heroContent.plate.code}
-              aspect={lang === "hi" ? heroContent.plate.aspectHi : heroContent.plate.aspect}
-              aspectClass="aspect-[16/9]"
-              caption={
-                lang === "hi" ? heroContent.plate.captionHi : heroContent.plate.caption
-              }
-              locationMeta={
-                lang === "hi"
-                  ? heroContent.plate.locationMetaHi
-                  : heroContent.plate.locationMeta
-              }
-              tone="sand"
-              hideCaption
-              preload
-              immediateReveal
-              clipDirection="up"
-            />
+        {/* Editorial Foundation Summary Strip */}
+        <div
+          ref={mediaParallaxRef}
+          className="mt-14 sm:mt-20 border-t border-ink/15 pt-8 grid gap-8 md:grid-cols-3 will-change-transform"
+        >
+          <div className="space-y-2 border-b md:border-b-0 md:border-r border-ink/12 pb-6 md:pb-0 md:pr-6">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-earth">
+              {lang === "hi" ? "01 // स्थापना" : "01 // ESTABLISHED"}
+            </p>
+            <p className="type-sub-heading text-xl text-ink">
+              {lang === "hi"
+                ? siteIdentity.establishedDateHi
+                : siteIdentity.establishedDate}
+            </p>
+            <p className="font-mono text-[11px] text-ink/60">
+              ID: {siteIdentity.uniqueId}
+            </p>
+          </div>
+
+          <div className="space-y-2 border-b md:border-b-0 md:border-r border-ink/12 pb-6 md:pb-0 md:pr-6">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-earth">
+              {lang === "hi" ? "02 // मूल सिद्धांत" : "02 // GUIDING PRINCIPLES"}
+            </p>
+            <p className="type-sub-heading text-xl text-ink">
+              {lang === "hi"
+                ? "शिक्षा · सशक्तिकरण · जागरूकता"
+                : "Educate · Empower · Create Awareness"}
+            </p>
+            <p className="text-xs text-ink/65">
+              {lang === "hi"
+                ? "सार्थक कार्य और सामुदायिक सहभागिता"
+                : "Meaningful action and community participation"}
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-earth">
+              {lang === "hi" ? "03 // कार्यक्षेत्र" : "03 // REACH"}
+            </p>
+            <p className="type-sub-heading text-xl text-ink">
+              {lang === "hi"
+                ? siteIdentity.geographicalReachHi
+                : siteIdentity.geographicalReach}
+            </p>
+            <p className="text-xs text-ink/65">
+              {lang === "hi"
+                ? heroContent.plate.locationMetaHi
+                : heroContent.plate.locationMeta}
+            </p>
           </div>
         </div>
       </div>
