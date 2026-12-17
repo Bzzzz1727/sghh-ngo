@@ -123,10 +123,12 @@ export const privacyPolicyData = {
       heading: "Requests for Access, Correction, or Deletion",
       headingHi: "जानकारी देखने, सुधारने या हटाने का अनुरोध",
       paragraphs: [
-        "If you wish to request access to, correction of, or deletion of personal information you have submitted to Shree Ganga Helping Hands Foundation, please message our official WhatsApp number directly so we can verify and assist with your request.",
+        "If you wish to request access to, correction of, or deletion of personal information you have submitted to Shree Ganga Helping Hands Foundation, please message our official WhatsApp number (+91 9519500900) directly.",
+        "Before processing an access, correction, or deletion request, SGHHF may verify the identity of the person making the request through WhatsApp (for example, by confirming details previously submitted in your application or enquiry) to protect personal information against unauthorised requests. Requests are handled manually, and SGHHF does not promise an automatic or fixed response time.",
       ],
       paragraphsHi: [
-        "यदि आप श्री गंगा हेल्पिंग हैंड्स फाउंडेशन को प्रस्तुत अपनी किसी व्यक्तिगत जानकारी को देखना, उसमें सुधार कराना या उसे हटवाना चाहते हैं, तो कृपया सीधे हमारे आधिकारिक व्हाट्सऐप नंबर पर संदेश भेजें ताकि हम आपके अनुरोध की पुष्टि कर सहायता कर सकें।",
+        "यदि आप श्री गंगा हेल्पिंग हैंड्स फाउंडेशन को प्रस्तुत अपनी किसी व्यक्तिगत जानकारी को देखना, उसमें सुधार कराना या उसे हटवाना चाहते हैं, तो कृपया सीधे हमारे आधिकारिक व्हाट्सऐप नंबर (+91 9519500900) पर संदेश भेजें।",
+        "किसी भी जानकारी तक पहुँच, सुधार या हटाने के अनुरोध पर कार्रवाई करने से पहले, अनधिकृत अनुरोधों से व्यक्तिगत जानकारी की सुरक्षा के लिए SGHHF व्हाट्सऐप के माध्यम से अनुरोध करने वाले व्यक्ति की पहचान का सत्यापन कर सकता है (उदाहरण के लिए, आपके पूर्व आवेदन या पूछताछ में दिए गए विवरण की पुष्टि करना)। सभी अनुरोधों की समीक्षा मानवीय रूप से की जाती है, और SGHHF किसी स्वतः या निश्चित उत्तर-समय का आश्वासन नहीं देता है।",
       ],
       actionLink: {
         type: "whatsapp",

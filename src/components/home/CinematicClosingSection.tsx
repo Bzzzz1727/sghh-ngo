@@ -313,7 +313,9 @@ export function CinematicClosingSection({
               {cinematicClosingContent.plateCode}
             </span>
             <span className="font-mono text-[10px] text-paper/40 hidden sm:inline">
-              {cinematicClosingContent.imageCaptionPlaceholder}
+              {lang === "hi"
+                ? cinematicClosingContent.closingFooterMetaHi
+                : cinematicClosingContent.closingFooterMeta}
             </span>
           </motion.div>
         )}

@@ -200,11 +200,17 @@ export function HeroSection() {
         <div className="mt-14 sm:mt-20 overflow-hidden">
           <div ref={mediaParallaxRef} className="will-change-transform">
             <DocumentaryPlate
-              code={heroContent.plate.code}
-              aspect={heroContent.plate.aspect}
+              code={lang === "hi" ? heroContent.plate.codeHi : heroContent.plate.code}
+              aspect={lang === "hi" ? heroContent.plate.aspectHi : heroContent.plate.aspect}
               aspectClass="aspect-[16/9]"
-              caption={heroContent.plate.caption}
-              locationMeta={heroContent.plate.locationMeta}
+              caption={
+                lang === "hi" ? heroContent.plate.captionHi : heroContent.plate.caption
+              }
+              locationMeta={
+                lang === "hi"
+                  ? heroContent.plate.locationMetaHi
+                  : heroContent.plate.locationMeta
+              }
               tone="sand"
               preload
               immediateReveal

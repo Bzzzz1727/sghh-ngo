@@ -118,10 +118,11 @@ export const projectsData: ProjectItem[] = [
     shortDescription:
       "SGHHF distributed woollen clothes to residents with disabilities at Paul Mercy Home.",
     plate: {
-      code: "PLATE 05 / CARE & DIGNITY FOR ALL",
-      aspect: "16:10 Documentary Frame",
+      code: "INITIATIVE 05 / CARE & DIGNITY FOR ALL",
+      aspect: "Paul Mercy Home",
       tone: "river",
-      caption: "Authentic activity photograph pending upload.",
+      caption:
+        "SGHHF distributed woollen clothes to residents with disabilities at Paul Mercy Home.",
     },
   },
 ];

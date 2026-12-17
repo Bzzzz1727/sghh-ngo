@@ -174,12 +174,16 @@ export function OurWorkSection() {
                   <Link href={item.href} className="block">
                     <DocumentaryPlate
                       code={item.plateCode}
-                      aspect="16:10 Documentary Frame"
+                      aspect={lang === "hi" ? "सामुदायिक पहल" : "Community Initiative"}
                       aspectClass="aspect-[16/10]"
                       imageSrc={item.imageSrc}
                       imageAlt={item.imageAlt}
                       imageFit={item.imageFit}
-                      caption={item.imageCaption}
+                      caption={
+                        lang === "hi" && item.imageCaptionHi
+                          ? item.imageCaptionHi
+                          : item.imageCaption
+                      }
                       locationMeta={lang === "hi" ? item.locationHi : item.location}
                       tone={item.tone}
                       hideCaption
@@ -273,12 +277,16 @@ export function OurWorkSection() {
                 <Link href={item.href} className="block">
                   <DocumentaryPlate
                     code={item.plateCode}
-                    aspect="16:10 Documentary Frame"
+                    aspect={lang === "hi" ? "सामुदायिक पहल" : "Community Initiative"}
                     aspectClass="aspect-[16/10]"
                     imageSrc={item.imageSrc}
                     imageAlt={item.imageAlt}
                     imageFit={item.imageFit}
-                    caption={item.imageCaption}
+                    caption={
+                      lang === "hi" && item.imageCaptionHi
+                        ? item.imageCaptionHi
+                        : item.imageCaption
+                    }
                     locationMeta={lang === "hi" ? item.locationHi : item.location}
                     tone={item.tone}
                     hideCaption

@@ -54,11 +54,16 @@ export const heroContent = {
     href: "/our-work",
   },
   plate: {
-    code: "PLATE 01 / COMMUNITY ACTION",
-    aspect: "16:9 Documentary Frame",
+    code: "COMMUNITY ACTION // UTTAR PRADESH",
+    codeHi: "सामुदायिक प्रयास // उत्तर प्रदेश",
+    aspect: "Est. 21 October 2023",
+    aspectHi: "स्थापित 21 अक्टूबर 2023",
     caption:
-      "[PHOTOGRAPH PLACEHOLDER: Replace with an authentic wide-format documentary photograph of SGHHF community work in progress.]",
-    locationMeta: "[Unnao, Uttar Pradesh · Field Site Placeholder]",
+      "Supporting communities with care, dignity, and collective responsibility across Uttar Pradesh.",
+    captionHi:
+      "उत्तर प्रदेश भर में संभाल, गरिमा और सामूहिक जिम्मेदारी के साथ समुदायों का सहयोग।",
+    locationMeta: "Shree Ganga Helping Hands Foundation",
+    locationMetaHi: "श्री गंगा हेल्पिंग हैंड्स फाउंडेशन",
   },
 };
 
@@ -95,11 +100,16 @@ export const aboutSectionContent = {
   ctaLabelHi: "संस्था के बारे में जानें",
   ctaHref: "/about",
   plate: {
-    code: "PLATE 02 / FOUNDATION PORTRAIT",
-    aspect: "4:5 Vertical Documentary Frame",
+    code: "OUR FOUNDATION // UP/2025/0492882",
+    codeHi: "संस्था परिचय // UP/2025/0492882",
+    aspect: "Established 21 October 2023",
+    aspectHi: "स्थापना 21 अक्टूबर 2023",
     caption:
-      "[PHOTOGRAPH PLACEHOLDER: Replace with an authentic portrait of SGHHF coordinators or community volunteers.]",
-    locationMeta: "Across Uttar Pradesh · Est. 21 October 2023",
+      "Everyone deserves a helping hand—sometimes meaningful change begins with someone choosing to care.",
+    captionHi:
+      "हर व्यक्ति सहयोगी हाथ का हकदार है—कभी-कभी सार्थक बदलाव किसी के परवाह करने के निर्णय से शुरू होता है।",
+    locationMeta: "Across Uttar Pradesh",
+    locationMetaHi: "समूचे उत्तर प्रदेश में",
   },
 };
 
@@ -119,6 +129,7 @@ export interface CauseInitiative {
   imageAlt?: string;
   imageFit?: "cover" | "contain";
   imageCaption: string;
+  imageCaptionHi?: string;
 }
 
 /**
@@ -232,7 +243,10 @@ export const ourWorkSectionData: {
       href: "/our-work/care-and-dignity-for-all",
       plateCode: "INITIATIVE 05",
       tone: "river",
-      imageCaption: "Photograph awaiting verified activity upload.",
+      imageCaption:
+        "SGHHF distributed woollen clothes to residents with disabilities at Paul Mercy Home.",
+      imageCaptionHi:
+        "SGHHF ने पॉल मर्सी होम में दिव्यांग निवासियों को ऊनी वस्त्र वितरित किए।",
     },
   ],
 };
@@ -569,8 +583,8 @@ export const cinematicClosingContent = {
     labelHi: "सहभागिता करें",
     href: "/volunteer",
   },
-  imageCaptionPlaceholder:
-    "[DOCUMENTARY CLOSING PLATE: Replace with a full-bleed authentic photograph from SGHHF community work.]",
+  closingFooterMeta: "Across Uttar Pradesh · Est. 21 October 2023",
+  closingFooterMetaHi: "समूचे उत्तर प्रदेश में · स्थापित 21 अक्टूबर 2023",
 };
 
 /**

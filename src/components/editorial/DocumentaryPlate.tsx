@@ -104,9 +104,9 @@ export function DocumentaryPlate({
         />
       ) : (
         <div
-          className={`absolute inset-0 flex flex-col justify-between p-5 sm:p-8 transition-transform duration-700 ease-out group-hover:scale-[1.02] ${palette.fg}`}
+          className={`absolute inset-0 flex flex-col justify-between border border-current/12 p-6 sm:p-10 transition-transform duration-700 ease-out group-hover:scale-[1.015] ${palette.fg}`}
         >
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-current/12 pb-3">
             <span
               className={`font-mono text-[10px] uppercase tracking-[0.18em] ${palette.mutedFg}`}
             >
@@ -122,31 +122,32 @@ export function DocumentaryPlate({
           </div>
 
           {mediaType === "video" ? (
-            <div className="my-auto flex flex-col items-center gap-3">
+            <div className="my-auto flex flex-col items-center gap-3 text-center">
               <span className="flex h-12 w-12 items-center justify-center border border-current/40 transition-transform duration-300 group-hover:scale-105">
                 <Play className="h-4 w-4 fill-current ml-0.5" aria-hidden="true" />
               </span>
-              <span
-                className={`font-mono text-[10px] uppercase tracking-[0.16em] ${palette.mutedFg}`}
-              >
-                {durationPlaceholder || "[VIDEO REEL PLACEHOLDER]"}
-              </span>
+              {durationPlaceholder && (
+                <span
+                  className={`font-mono text-[10px] uppercase tracking-[0.16em] ${palette.mutedFg}`}
+                >
+                  {durationPlaceholder}
+                </span>
+              )}
             </div>
           ) : (
-            <div className="my-auto max-w-md">
-              <p
-                className={`font-mono text-[11px] leading-relaxed ${palette.mutedFg}`}
-              >
+            <div className="my-auto max-w-lg space-y-4">
+              <span className="block h-px w-10 bg-ochre/75" aria-hidden="true" />
+              <p className="font-display text-lg sm:text-xl lg:text-2xl leading-snug tracking-[-0.01em]">
                 {caption}
               </p>
             </div>
           )}
 
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between border-t border-current/12 pt-3">
             <span
-              className={`font-mono text-[9px] uppercase tracking-[0.18em] ${palette.mutedFg}`}
+              className={`font-mono text-[10px] uppercase tracking-[0.16em] ${palette.mutedFg}`}
             >
-              SGHHF DOCUMENTARY PLATE
+              {locationMeta || "Shree Ganga Helping Hands Foundation"}
             </span>
           </div>
         </div>

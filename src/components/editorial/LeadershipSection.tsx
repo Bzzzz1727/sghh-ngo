@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, User } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { gsap, EASE_CINEMATIC } from "@/lib/gsap";
 import { leadershipMembersData } from "@/data/updates";
 import { useLanguage } from "@/components/layout/ScriptProvider";
@@ -120,29 +120,39 @@ export function LeadershipSection({
                     className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                   />
                 ) : (
-                  <div className="absolute inset-0 flex flex-col justify-between p-6 text-ink/60">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.18em]">
-                        {member.plateCode}
+                  <div className="absolute inset-0 flex flex-col justify-between p-6 sm:p-7 bg-gradient-to-b from-stone to-paper/80 text-ink">
+                    <div className="flex items-center justify-between border-b border-ink/12 pb-3">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink/55">
+                        {member.index} · {isHi ? member.designationHi : member.designation}
                       </span>
-                      <span className="font-mono text-[10px] uppercase tracking-[0.14em]">
-                        4:5
-                      </span>
-                    </div>
-
-                    <div className="my-auto flex flex-col items-center gap-3 text-center">
-                      <span className="flex h-14 w-14 items-center justify-center rounded-full border border-ink/15 bg-paper/70 text-ink/45">
-                        <User className="h-6 w-6 stroke-[1.5]" aria-hidden="true" />
-                      </span>
-                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink/50">
-                        {isHi
-                          ? "छायाचित्र शीघ्र अपलोड होगा"
-                          : "Photograph Pending"}
+                      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ochre">
+                        SGHHF
                       </span>
                     </div>
 
-                    <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-ink/40">
-                      SGHHF LEADERSHIP
+                    <div className="my-auto flex flex-col items-center gap-4 text-center">
+                      <span className="flex h-20 w-20 items-center justify-center rounded-full border border-ink/20 bg-paper font-display text-2xl tracking-wide text-ink/80">
+                        {member.name
+                          .split(" ")
+                          .filter(Boolean)
+                          .slice(0, 2)
+                          .map((part) => part[0])
+                          .join("")}
+                      </span>
+                      <div className="space-y-1">
+                        <p className="type-sub-heading text-lg text-ink">
+                          {member.name}
+                        </p>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/55">
+                          {isHi ? member.designationHi : member.designation}
+                        </p>
+                      </div>
+                    </div>
+
+                    <span className="border-t border-ink/12 pt-3 font-mono text-[9px] uppercase tracking-[0.16em] text-ink/50 text-center">
+                      {isHi
+                        ? "श्री गंगा हेल्पिंग हैंड्स फाउंडेशन"
+                        : "Shree Ganga Helping Hands Foundation"}
                     </span>
                   </div>
                 )}

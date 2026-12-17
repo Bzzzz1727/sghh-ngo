@@ -251,11 +251,27 @@ export function AboutSection() {
               <div className="relative overflow-hidden">
                 <div ref={plate1Ref} className="will-change-transform">
                   <DocumentaryPlate
-                    code={aboutSectionContent.plate.code}
-                    aspect={aboutSectionContent.plate.aspect}
+                    code={
+                      isHi
+                        ? aboutSectionContent.plate.codeHi
+                        : aboutSectionContent.plate.code
+                    }
+                    aspect={
+                      isHi
+                        ? aboutSectionContent.plate.aspectHi
+                        : aboutSectionContent.plate.aspect
+                    }
                     aspectClass="aspect-[4/5]"
-                    caption={aboutSectionContent.plate.caption}
-                    locationMeta={aboutSectionContent.plate.locationMeta}
+                    caption={
+                      isHi
+                        ? aboutSectionContent.plate.captionHi
+                        : aboutSectionContent.plate.caption
+                    }
+                    locationMeta={
+                      isHi
+                        ? aboutSectionContent.plate.locationMetaHi
+                        : aboutSectionContent.plate.locationMeta
+                    }
                     tone="river"
                     captionTone="light"
                     clipReveal={false}
@@ -267,11 +283,27 @@ export function AboutSection() {
                   className="absolute inset-0 bg-river-deep will-change-transform"
                 >
                   <DocumentaryPlate
-                    code="PLATE 02B / COMMUNITY STEWARDSHIP"
-                    aspect="4:5 Documentary Frame"
+                    code={
+                      isHi
+                        ? "मार्गदर्शक सिद्धांत // SGHHF"
+                        : "GUIDING PRINCIPLES // SGHHF"
+                    }
+                    aspect={
+                      isHi
+                        ? "शिक्षा · सशक्तिकरण · जागरूकता"
+                        : "Educate · Empower · Awareness"
+                    }
                     aspectClass="aspect-[4/5]"
-                    caption="[PHOTOGRAPH PLACEHOLDER: Secondary field scene highlighting volunteer solidarity and community presence.]"
-                    locationMeta={aboutSectionContent.plate.locationMeta}
+                    caption={
+                      isHi
+                        ? "सार्थक बदलाव एक छोटे से सहयोग, आवाज़ उठाने और समुदायों के साथ खड़े होने से शुरू होता है।"
+                        : "Change begins with a little help, a voice raised, and communities standing together."
+                    }
+                    locationMeta={
+                      isHi
+                        ? aboutSectionContent.plate.locationMetaHi
+                        : aboutSectionContent.plate.locationMeta
+                    }
                     tone="terracotta"
                     captionTone="light"
                     clipReveal={false}
@@ -320,11 +352,27 @@ export function AboutSection() {
           </div>
 
           <DocumentaryPlate
-            code={aboutSectionContent.plate.code}
-            aspect={aboutSectionContent.plate.aspect}
+            code={
+              isHi
+                ? aboutSectionContent.plate.codeHi
+                : aboutSectionContent.plate.code
+            }
+            aspect={
+              isHi
+                ? aboutSectionContent.plate.aspectHi
+                : aboutSectionContent.plate.aspect
+            }
             aspectClass="aspect-[4/5]"
-            caption={aboutSectionContent.plate.caption}
-            locationMeta={aboutSectionContent.plate.locationMeta}
+            caption={
+              isHi
+                ? aboutSectionContent.plate.captionHi
+                : aboutSectionContent.plate.caption
+            }
+            locationMeta={
+              isHi
+                ? aboutSectionContent.plate.locationMetaHi
+                : aboutSectionContent.plate.locationMeta
+            }
             tone="river"
             captionTone="light"
           />

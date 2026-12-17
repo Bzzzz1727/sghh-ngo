@@ -1,6 +1,173 @@
 import crypto from "node:crypto";
+import fs from "node:fs/promises";
+import path from "node:path";
+import {
+  PORTFOLIO_MAX_BYTES,
+  RESUME_MAX_BYTES,
+  type UploadKind,
+} from "./volunteerUploads";
 
 export const OFFICIAL_NOTIFICATION_EMAIL = "shreegangahelpinghand@gmail.com";
+
+export interface EmailAttachment {
+  filename: string;
+  content: string; // base64
+}
+
+export interface ValidatedVolunteerUpload {
+  safeName: string;
+  mimeType: string;
+  size: number;
+  buffer: Buffer;
+  base64: string;
+}
+
+function hasMagicSignature(buf: Buffer, kind: "pdf" | "jpg" | "png"): boolean {
+  if (kind === "pdf") {
+    return (
+      buf.length >= 5 &&
+      buf[0] === 0x25 && // %
+      buf[1] === 0x50 && // P
+      buf[2] === 0x44 && // D
+      buf[3] === 0x46 && // F
+      buf[4] === 0x2d // -
+    );
+  }
+  if (kind === "jpg") {
+    return buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  }
+  return (
+    buf.length >= 8 &&
+    buf[0] === 0x89 &&
+    buf[1] === 0x50 &&
+    buf[2] === 0x4e &&
+    buf[3] === 0x47 &&
+    buf[4] === 0x0d &&
+    buf[5] === 0x0a &&
+    buf[6] === 0x1a &&
+    buf[7] === 0x0a
+  );
+}
+
+function sanitizeFilename(originalName: string, fallbackExt: string): string {
+  const base = path.basename(originalName || `upload${fallbackExt}`);
+  const cleaned = base.replace(/[^a-zA-Z0-9._-]/g, "_").replace(/^\.+/, "");
+  const limited = cleaned.slice(0, 80) || `upload${fallbackExt}`;
+  return limited;
+}
+
+/** Validate uploaded volunteer file extension, MIME, size limit, and magic bytes. */
+export async function validateUploadedFileBuffer(
+  file: File,
+  kind: UploadKind
+): Promise<{ file?: ValidatedVolunteerUpload; error?: string }> {
+  if (file.size <= 0) {
+    return { error: "Uploaded file is empty." };
+  }
+
+  const maxBytes = kind === "resume" ? RESUME_MAX_BYTES : PORTFOLIO_MAX_BYTES;
+  const maxLabel = kind === "resume" ? "2 MB" : "5 MB";
+  if (file.size > maxBytes) {
+    return {
+      error: `${
+        kind === "resume" ? "Resume" : "Portfolio"
+      } exceeds the ${maxLabel} limit.`,
+    };
+  }
+
+  const ext = path.extname(file.name || "").toLowerCase();
+  const mime = (file.type || "").toLowerCase();
+  const buffer = Buffer.from(await file.arrayBuffer());
+
+  if (kind === "resume") {
+    if (ext !== ".pdf" || (mime !== "" && mime !== "application/pdf")) {
+      return { error: "Resume must be uploaded as a PDF (.pdf) file." };
+    }
+    if (!hasMagicSignature(buffer, "pdf")) {
+      return { error: "Resume file is not a valid PDF document." };
+    }
+    return {
+      file: {
+        safeName: sanitizeFilename(file.name, ".pdf"),
+        mimeType: "application/pdf",
+        size: file.size,
+        buffer,
+        base64: buffer.toString("base64"),
+      },
+    };
+  }
+
+  if (ext === ".pdf" && (mime === "" || mime === "application/pdf")) {
+    if (!hasMagicSignature(buffer, "pdf")) {
+      return { error: "Uploaded portfolio PDF is not a valid PDF document." };
+    }
+    return {
+      file: {
+        safeName: sanitizeFilename(file.name, ".pdf"),
+        mimeType: "application/pdf",
+        size: file.size,
+        buffer,
+        base64: buffer.toString("base64"),
+      },
+    };
+  }
+
+  if (
+    (ext === ".jpg" || ext === ".jpeg") &&
+    (mime === "" || mime === "image/jpeg")
+  ) {
+    if (!hasMagicSignature(buffer, "jpg")) {
+      return { error: "Uploaded portfolio JPG image appears invalid." };
+    }
+    return {
+      file: {
+        safeName: sanitizeFilename(file.name, ".jpg"),
+        mimeType: "image/jpeg",
+        size: file.size,
+        buffer,
+        base64: buffer.toString("base64"),
+      },
+    };
+  }
+
+  if (ext === ".png" && (mime === "" || mime === "image/png")) {
+    if (!hasMagicSignature(buffer, "png")) {
+      return { error: "Uploaded portfolio PNG image appears invalid." };
+    }
+    return {
+      file: {
+        safeName: sanitizeFilename(file.name, ".png"),
+        mimeType: "image/png",
+        size: file.size,
+        buffer,
+        base64: buffer.toString("base64"),
+      },
+    };
+  }
+
+  return {
+    error: "Portfolio / work samples must be PDF, JPG, or PNG files.",
+  };
+}
+
+/**
+ * Store volunteer uploads strictly outside `/public` so they are never
+ * publicly served over HTTP and remain accessible only to authorised personnel.
+ */
+export async function saveVolunteerFilePrivately(
+  prefix: "resume" | "portfolio",
+  safeName: string,
+  buffer: Buffer
+): Promise<string> {
+  const baseDir =
+    process.env.VOLUNTEER_UPLOADS_DIR ||
+    path.join(process.cwd(), ".private-uploads", "volunteer-applications");
+  await fs.mkdir(baseDir, { recursive: true });
+  const uniqueName = `${prefix}-${Date.now()}-${crypto.randomUUID().slice(0, 8)}-${safeName}`;
+  const targetPath = path.join(baseDir, uniqueName);
+  await fs.writeFile(targetPath, buffer, { mode: 0o600 });
+  return uniqueName;
+}
 
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX_REQUESTS = 5;
@@ -146,6 +313,7 @@ export async function appendSheetRowAndSendResendEmail(params: {
   replyTo: string;
   emailSubject: string;
   emailText: string;
+  attachments?: EmailAttachment[];
 }): Promise<void> {
   const spreadsheetId = process.env.GOOGLE_SHEETS_SPREADSHEET_ID;
   const clientEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
@@ -199,6 +367,9 @@ export async function appendSheetRowAndSendResendEmail(params: {
       reply_to: params.replyTo,
       subject: params.emailSubject,
       text: params.emailText,
+      ...(params.attachments && params.attachments.length > 0
+        ? { attachments: params.attachments }
+        : {}),
     }),
   });
 
