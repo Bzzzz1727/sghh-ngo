@@ -212,6 +212,7 @@ export function HeroSection() {
                   : heroContent.plate.locationMeta
               }
               tone="sand"
+              hideCaption
               preload
               immediateReveal
               clipDirection="up"

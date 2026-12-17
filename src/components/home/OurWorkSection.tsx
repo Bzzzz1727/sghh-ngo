@@ -63,7 +63,7 @@ export function OurWorkSection() {
           },
         });
 
-        // Animate clip-path reveals for panels 2..4 as they slide into viewport
+        // Animate clip-path reveals for panels 2..N as they slide into viewport
         const cards = track.querySelectorAll<HTMLElement>("[data-h-panel]");
         cards.forEach((card, index) => {
           const media = card.querySelector<HTMLElement>("[data-h-media]");
@@ -117,13 +117,12 @@ export function OurWorkSection() {
 
   return (
     <section className="bg-stone text-ink border-b border-ink/10 overflow-x-clip">
-      {/* DESKTOP HORIZONTAL SCROLL EXPERIENCE */}
       <div
         ref={desktopSectionRef}
-        className="hidden lg:flex min-h-[100svh] flex-col justify-center py-16"
+        className="py-20 sm:py-24 lg:min-h-[100svh] lg:flex lg:flex-col lg:justify-center lg:py-16"
       >
-        {/* Pinned Stage Header + Minimal Scroll Progress Bar */}
-        <div className="mx-auto w-full max-w-7xl px-8 lg:px-12 mb-10 flex items-end justify-between gap-8">
+        {/* Single Responsive Header */}
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12 mb-8 lg:mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 lg:gap-8">
           <div className="space-y-3">
             <p className="type-meta text-river">
               {lang === "hi"
@@ -138,7 +137,11 @@ export function OurWorkSection() {
             />
           </div>
 
-          <div className="flex flex-col items-end gap-3 w-64 shrink-0 pb-1">
+          <span className="lg:hidden font-mono text-[10px] uppercase tracking-[0.16em] text-ink/55">
+            {lang === "hi" ? "स्वाइप करें →" : "SWIPE INITIATIVES →"}
+          </span>
+
+          <div className="hidden lg:flex flex-col items-end gap-3 w-64 shrink-0 pb-1">
             <div className="flex items-center justify-between w-full font-mono text-[11px] uppercase tracking-[0.16em]">
               <span className="text-ink/55">
                 {lang === "hi" ? "पहल क्रम" : "INITIATIVES"}
@@ -157,24 +160,26 @@ export function OurWorkSection() {
           </div>
         </div>
 
-        {/* Horizontal Moving Track */}
-        <div className="w-full overflow-visible pl-8 lg:pl-[max(3rem,calc((100vw-80rem)/2+3rem))]">
+        {/* Single Horizontal Track (Touch-swipe on mobile/tablet, GSAP scroll-driven on desktop) */}
+        <div className="w-full overflow-hidden lg:overflow-visible px-5 sm:px-8 lg:px-0 lg:pl-[max(3rem,calc((100vw-80rem)/2+3rem))]">
           <div
             ref={trackRef}
-            className="flex items-stretch gap-12 xl:gap-16 will-change-transform pr-24"
+            className="flex gap-6 lg:gap-12 xl:gap-16 overflow-x-auto lg:overflow-visible snap-x snap-mandatory lg:snap-none pb-4 lg:pb-0 -mx-5 px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0 lg:pr-24 will-change-transform"
+            style={{ scrollbarWidth: "none" }}
           >
             {ourWorkSectionData.initiatives.map((item) => (
               <article
                 key={item.id}
                 data-h-panel
-                className="group w-[74vw] xl:w-[62vw] shrink-0 grid grid-cols-12 gap-8 items-center border-t border-ink/15 pt-8"
+                className="group w-[84vw] sm:w-[68vw] lg:w-[74vw] xl:w-[62vw] shrink-0 snap-center lg:snap-none flex flex-col lg:grid lg:grid-cols-12 gap-5 lg:gap-8 lg:items-center border-t border-ink/15 pt-6 lg:pt-8"
               >
-                {/* Large Documentary Plate */}
-                <div data-h-media className="col-span-7 overflow-hidden">
+                <div data-h-media className="lg:col-span-7 overflow-hidden">
                   <Link href={item.href} className="block">
                     <DocumentaryPlate
                       code={item.plateCode}
-                      aspect={lang === "hi" ? "सामुदायिक पहल" : "Community Initiative"}
+                      aspect={
+                        lang === "hi" ? "सामुदायिक पहल" : "Community Initiative"
+                      }
                       aspectClass="aspect-[16/10]"
                       imageSrc={item.imageSrc}
                       imageAlt={item.imageAlt}
@@ -184,7 +189,9 @@ export function OurWorkSection() {
                           ? item.imageCaptionHi
                           : item.imageCaption
                       }
-                      locationMeta={lang === "hi" ? item.locationHi : item.location}
+                      locationMeta={
+                        lang === "hi" ? item.locationHi : item.location
+                      }
                       tone={item.tone}
                       hideCaption
                       clipReveal={false}
@@ -192,18 +199,20 @@ export function OurWorkSection() {
                   </Link>
                 </div>
 
-                {/* Editorial Details */}
-                <div className="col-span-5 space-y-5 pr-4">
+                <div className="lg:col-span-5 space-y-3 lg:space-y-5 lg:pr-4">
                   <div
                     data-h-copy
-                    className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs tracking-[0.16em]"
+                    className="flex flex-wrap items-center gap-x-3 lg:gap-x-4 gap-y-1 font-mono text-xs tracking-[0.16em]"
                   >
                     <span className="text-earth">
                       {`${item.number} // COMMUNITY INITIATIVE`}
                     </span>
                     {(lang === "hi" ? item.locationHi : item.location) && (
-                      <span className="inline-flex items-center gap-1.5 text-ink/60">
-                        <MapPin className="h-3.5 w-3.5 text-river" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1.5 text-ink/65">
+                        <MapPin
+                          className="h-3.5 w-3.5 text-river"
+                          aria-hidden="true"
+                        />
                         {lang === "hi" ? item.locationHi : item.location}
                       </span>
                     )}
@@ -211,21 +220,24 @@ export function OurWorkSection() {
 
                   <h3
                     data-h-copy
-                    className="type-sub-heading text-3xl xl:text-4xl text-ink group-hover:text-earth transition-colors"
+                    className="type-sub-heading text-2xl sm:text-3xl lg:text-4xl text-ink"
                   >
-                    <Link href={item.href}>
+                    <Link
+                      href={item.href}
+                      className="hover:text-earth transition-colors"
+                    >
                       {lang === "hi" ? item.titleHi : item.title}
                     </Link>
                   </h3>
 
                   <p
                     data-h-copy
-                    className="type-body text-base text-ink/75"
+                    className="type-body text-sm lg:text-base text-ink/75 max-w-md"
                   >
                     {lang === "hi" ? item.descriptionHi : item.description}
                   </p>
 
-                  <div data-h-copy className="pt-2">
+                  <div data-h-copy className="pt-1 lg:pt-2">
                     <Link
                       href={item.href}
                       className="type-btn inline-flex items-center gap-2 text-ink hover:text-earth transition-colors"
@@ -234,93 +246,6 @@ export function OurWorkSection() {
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* MOBILE & TABLET TOUCH-FRIENDLY HORIZONTAL SLIDER */}
-      <div className="lg:hidden py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-            <div className="space-y-3">
-              <p className="type-meta text-river">
-                {lang === "hi"
-                  ? ourWorkSectionData.sectionCodeHi
-                  : ourWorkSectionData.sectionCode}
-              </p>
-              <h2 className="type-section-heading text-ink">
-                {lines.map((line, i) => (
-                  <span key={i} className="block">
-                    {line}
-                  </span>
-                ))}
-              </h2>
-            </div>
-
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/55">
-              {lang === "hi" ? "स्वाइप करें →" : "SWIPE INITIATIVES →"}
-            </span>
-          </div>
-
-          <div
-            className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4 -mx-5 px-5 sm:-mx-8 sm:px-8"
-            style={{ scrollbarWidth: "none" }}
-          >
-            {ourWorkSectionData.initiatives.map((item) => (
-              <article
-                key={item.id}
-                className="w-[84vw] sm:w-[68vw] shrink-0 snap-center space-y-5 border-t border-ink/15 pt-6"
-              >
-                <Link href={item.href} className="block">
-                  <DocumentaryPlate
-                    code={item.plateCode}
-                    aspect={lang === "hi" ? "सामुदायिक पहल" : "Community Initiative"}
-                    aspectClass="aspect-[16/10]"
-                    imageSrc={item.imageSrc}
-                    imageAlt={item.imageAlt}
-                    imageFit={item.imageFit}
-                    caption={
-                      lang === "hi" && item.imageCaptionHi
-                        ? item.imageCaptionHi
-                        : item.imageCaption
-                    }
-                    locationMeta={lang === "hi" ? item.locationHi : item.location}
-                    tone={item.tone}
-                    hideCaption
-                    clipReveal={false}
-                  />
-                </Link>
-
-                <div className="space-y-3">
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs tracking-[0.16em]">
-                    <span className="text-earth">
-                      {`${item.number} // COMMUNITY INITIATIVE`}
-                    </span>
-                    {(lang === "hi" ? item.locationHi : item.location) && (
-                      <span className="inline-flex items-center gap-1 text-ink/60">
-                        <MapPin className="h-3 w-3 text-river" aria-hidden="true" />
-                        {lang === "hi" ? item.locationHi : item.location}
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="type-sub-heading text-2xl text-ink">
-                    <Link href={item.href}>
-                      {lang === "hi" ? item.titleHi : item.title}
-                    </Link>
-                  </h3>
-                  <p className="type-body text-sm text-ink/75">
-                    {lang === "hi" ? item.descriptionHi : item.description}
-                  </p>
-                  <Link
-                    href={item.href}
-                    className="type-btn inline-flex items-center gap-2 text-ink hover:text-earth pt-1"
-                  >
-                    {lang === "hi" ? "विवरण देखें" : "View Initiative"}
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
                 </div>
               </article>
             ))}
