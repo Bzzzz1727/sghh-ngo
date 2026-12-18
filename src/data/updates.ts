@@ -91,6 +91,9 @@ export const leadershipMembersData: LeadershipMember[] = [
     name: "Anoop Kumar Tiwari",
     designation: "President",
     designationHi: "अध्यक्ष",
+    imageSrc: "/images/leadership-anoop-tiwari.jpg",
+    imageAlt:
+      "Anoop Kumar Tiwari, President of Shree Ganga Helping Hands Foundation",
     plateCode: "SGHHF // 01",
   },
   {
